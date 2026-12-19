@@ -1,0 +1,31 @@
+# Mobile bridge server dependencies.
+#
+# The socket stack is pinned to the legacy generation ON PURPOSE: the Android
+# app's socket.io-client is 1.0.0, which speaks the engine.io v3 protocol, and
+# only python-socketio 4.x with python-engineio 3.x answers it. eventlet gives
+# that server websocket transport (frames otherwise ride HTTP long-polling);
+# werkzeug is the plain-WSGI fallback if eventlet cannot load on a host.
+# Requires Python 3.10 or 3.11 - the same ceiling the original Synaera server
+# documented, and what eventlet 0.33 and the mediapipe 0.10 line support.
+#
+# The ML stack matches isl-translator/backend/requirements.txt, with one
+# platform split: mediapipe 0.10.14 (the version the Docker image pins) has no
+# Windows wheel; on Windows the nearest release that does is 0.10.21, from the
+# same 0.10 line and the same legacy `solutions` API the pipeline uses.
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+python-socketio==4.6.0
+python-engineio==3.13.2
+eventlet==0.33.3
+werkzeug==3.1.3
+
+torch==2.5.1
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+
+mediapipe==0.10.14 ; sys_platform != "win32"
+mediapipe==0.10.21 ; sys_platform == "win32"
+
+# self_test.py only: the python-socketio client's polling transport uses it.
+requests==2.32.3

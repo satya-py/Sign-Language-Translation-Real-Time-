@@ -82,3 +82,48 @@ isl-translator/fingerspell/action_check.json
 Thumbs.db
 desktop.ini
 *.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node dependencies
+node_modules/
+
+# IDE
+.vscode/
+
+# Downloaded JDK installation files
+tools/jdk17.zip
+tools/jdk_x/
+
+# IDE settings
+.vscode/
+
+# Preserve SignBridge training recordings
+!isl-translator/live/recordings/
+!isl-translator/live/recordings/**/*.npz
+
+
+
+# Android / Gradle generated files
+.gradle/
+**/.gradle/
+**/build/
+**/app/build/
+**/local.properties
+**/.idea/
+**/captures/
+**/.externalNativeBuild/
+**/.cxx/
+
+# Android generated packages
+*.apk
+*.aab

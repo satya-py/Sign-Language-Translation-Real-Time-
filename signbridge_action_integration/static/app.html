@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignBridge AI — Live ISL Translator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.mode-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.mode-btn{padding:10px 16px;border:1px solid #b9c5d5;border-radius:10px;background:#fff;color:#172033;font-weight:700;cursor:pointer}
+.mode-btn.active{background:#173e73;color:white;border-color:#173e73}
+.spelling-preview{font-size:1.6rem;font-weight:800;letter-spacing:.12em;min-height:2rem;overflow-wrap:anywhere}
+.mode-help{font-size:.9rem;color:#667085;margin:6px 0 12px}
+#chipSource{margin-left:4px}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">SB</div>
+    <div><h1>SignBridge AI</h1><p>Indian Sign Language → English, live at the bedside</p></div>
+  </div>
+  <nav><a href="/" class="active">Translator</a><a href="/learn">Learn the signs</a></nav>
+</header>
+
+<main>
+<div class="split">
+<section>
+  <div class="card">
+    <div class="label">Patient camera</div>
+    <div class="stage">
+      <video id="cam" autoplay playsinline muted></video>
+      <div class="placeholder" id="placeholder">
+        Press <b>Start camera</b> and sign in front of the lens.<br>
+        Keep your hands visible.
+      </div>
+      <div class="hud">
+        <span class="pill" id="hudState">waiting</span>
+        <span class="pill" id="hudPred" hidden></span>
+        <span class="pill" id="hudFps" hidden></span>
+      </div>
+    </div>
+
+    <div class="label" style="margin-top:14px">Recognition mode</div>
+    <div class="mode-row">
+      <button class="mode-btn active" id="signMode" type="button">Sign recognition</button>
+      <button class="mode-btn" id="letterMode" type="button">Fingerspelling (A–Z / 0–9)</button>
+    </div>
+    <p class="mode-help" id="modeHelp">Show a complete sign. Recognized words are collected until you finish the sentence.</p>
+
+    <div class="label">Current spelled word</div>
+    <div class="spelling-preview" id="spelling">—</div>
+
+    <div class="controls">
+      <button class="btn-primary" id="start">Start camera</button>
+      <button class="btn-secondary" id="finish">Finish sentence</button>
+      <button class="btn-secondary" id="speak">Speak aloud</button>
+      <button class="btn-danger" id="clear">Clear</button>
+      <button class="btn-secondary" id="backspace">Backspace</button>
+    </div>
+    <p class="note" style="margin-bottom:0">
+      Switch modes as needed. Switching away from fingerspelling closes the current word.
+      Press <b>Finish sentence</b> to send all collected words to Groq.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="label">No camera? Test with a recorded clip</div>
+    <input type="file" id="file" accept="video/*" aria-label="Upload a sign language video">
+    <p class="note" id="fileNote" style="margin-bottom:0">Uploaded clips use the sign-recognition model.</p>
+  </div>
+</section>
+
+<section>
+  <div class="card" aria-live="polite">
+    <div class="label">Collected signs and spelled words</div>
+    <div class="glosses" id="glosses"></div>
+    <div class="label" style="margin-top:20px">English for the doctor</div>
+    <div class="sentence" id="sentence"></div>
+    <div class="meta">
+      <span class="chip" id="chipState">waiting</span>
+      <span class="chip" id="chipSource" hidden></span>
+      <span class="chip" id="chipConn">connecting…</span>
+    </div>
+    <p class="note" id="translationStatus"></p>
+  </div>
+
+  <div class="card">
+    <div class="label">Doctor's reply — shown large for the patient</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <input type="text" id="reply" placeholder="Type your reply…" style="flex:1;min-width:220px" aria-label="Doctor's reply">
+      <button class="btn-primary" id="send">Show</button>
+    </div>
+    <div class="reply-out" id="replyOut"></div>
+    <p class="note" style="margin-bottom:0">
+      Assistive communication demo. Confirm clinical details with the patient.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="label">Signs this model knows</div>
+    <p class="vocab" id="vocab">loading…</p>
+    <p class="note">Fingerspelling model recognizes digits 0–9 and letters A–Z.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>Assistive demo, not a medical device. Verify translated meaning with the signer.</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const cam = $("cam");
+const glossBox = $("glosses");
+const sentenceBox = $("sentence");
+
+const canvas = document.createElement("canvas");
+const ctx = canvas.getContext("2d", {alpha:false});
+
+let ws = null;
+let sending = false;
+let cameraStarting = false;
+let frameInFlight = false;
+let pumpTimer = null;
+let responseTimeout = null;
+let shownGlosses = [];
+let currentMode = "signs";
+let latestSentence = "";
+
+const FRAME_INTERVAL = 50;
+const RESPONSE_TIMEOUT = 10000;
+
+function setConn(state, text) {
+  $("chipConn").textContent = text;
+  $("chipConn").className = "chip " + state;
+}
+
+function setCameraStatus(state) {
+  $("hudState").textContent = state;
+  $("chipState").textContent = state;
+  const live = state === "signing" || state === "fingerspelling";
+  $("hudState").className = "pill " + (live ? "live" : "");
+  $("chipState").className = "chip " + (live ? "live" : "");
+}
+
+function renderGlosses(list) {
+  if (!Array.isArray(list)) return;
+  if (JSON.stringify(list) === JSON.stringify(shownGlosses)) return;
+  glossBox.innerHTML = "";
+  list.forEach(word => {
+    const el = document.createElement("span");
+    el.className = "gloss";
+    el.textContent = String(word).toUpperCase().replace(/_/g, " ");
+    glossBox.appendChild(el);
+  });
+  shownGlosses = list.slice();
+}
+
+function speak(text) {
+  if (!text || !("speechSynthesis" in window)) return;
+  try {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-IN";
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utterance);
+  } catch (error) {
+    console.error("Speech error:", error);
+  }
+}
+
+function stopPump() {
+  if (pumpTimer !== null) clearTimeout(pumpTimer);
+  pumpTimer = null;
+  if (responseTimeout !== null) clearTimeout(responseTimeout);
+  responseTimeout = null;
+}
+
+function schedulePump(delay = FRAME_INTERVAL) {
+  if (!sending) return;
+  if (pumpTimer !== null) clearTimeout(pumpTimer);
+  pumpTimer = setTimeout(() => {
+    pumpTimer = null;
+    pump();
+  }, delay);
+}
+
+function sendCommand(payload) {
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify(payload));
+    return true;
+  }
+  setConn("err", "server disconnected");
+  return false;
+}
+
+function setMode(mode) {
+  if (mode === currentMode) return;
+  currentMode = mode;
+  $("signMode").classList.toggle("active", mode === "signs");
+  $("letterMode").classList.toggle("active", mode === "letters");
+  $("modeHelp").textContent = mode === "signs"
+    ? "Show a complete sign. Recognized words are collected until you finish the sentence."
+    : "Hold a handshape steadily until a letter is accepted. Briefly remove your hand to repeat the same letter.";
+  $("hudPred").hidden = true;
+  sendCommand({cmd:"mode", mode});
+}
+
+$("signMode").onclick = () => setMode("signs");
+$("letterMode").onclick = () => setMode("letters");
+
+function connect() {
+  if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
+
+  const protocol = location.protocol === "https:" ? "wss://" : "ws://";
+  ws = new WebSocket(protocol + location.host + "/ws");
+
+  ws.onopen = () => {
+    setConn("live", "connected");
+    if (sending) schedulePump(50);
+  };
+
+  ws.onclose = () => {
+    frameInFlight = false;
+    if (responseTimeout !== null) clearTimeout(responseTimeout);
+    responseTimeout = null;
+    setConn("err", "reconnecting…");
+    if (sending) schedulePump(200);
+    setTimeout(connect, 1500);
+  };
+
+  ws.onerror = error => {
+    console.error("WebSocket error:", error);
+    setConn("err", "connection error");
+  };
+
+  ws.onmessage = event => {
+    let data;
+    try {
+      data = JSON.parse(event.data);
+    } catch (error) {
+      console.error("Invalid server response:", error);
+      return;
+    }
+
+    if (data.error) {
+      $("translationStatus").textContent = data.error;
+      setConn("err", "model error");
+      return;
+    }
+
+    if (data.vocab) {
+      $("vocab").textContent = data.vocab.map(w => w.replace(/_/g, " ")).join(" · ");
+      return;
+    }
+
+    frameInFlight = false;
+    if (responseTimeout !== null) clearTimeout(responseTimeout);
+    responseTimeout = null;
+
+    if (data.mode && data.mode !== currentMode) {
+      currentMode = data.mode;
+      $("signMode").classList.toggle("active", currentMode === "signs");
+      $("letterMode").classList.toggle("active", currentMode === "letters");
+    }
+
+    if (data.glosses !== undefined) renderGlosses(data.glosses);
+    if (data.spelling !== undefined) $("spelling").textContent = data.spelling || "—";
+
+    if (data.sentence !== undefined && data.sentence !== null) {
+      sentenceBox.textContent = data.sentence;
+      latestSentence = data.sentence;
+    }
+
+    if (data.source) {
+      $("chipSource").hidden = false;
+      $("chipSource").textContent = "translation · " + data.source;
+    } else {
+      $("chipSource").hidden = true;
+    }
+
+    if (data.state) setCameraStatus(data.state);
+
+    if (data.last) {
+      const pct = Math.round(data.last.prob * 100);
+      $("hudPred").hidden = false;
+      $("hudPred").textContent = data.last.label.replace(/_/g, " ") + " " + pct + "%";
+      $("hudPred").className = "pill " + (pct < 50 ? "warn" : "");
+    }
+
+    if (typeof data.fps === "number") {
+      $("hudFps").hidden = false;
+      $("hudFps").textContent = data.fps.toFixed(0) + " fps";
+    }
+
+    $("translationStatus").textContent = data.translating
+      ? "Groq is reconstructing your sentence…"
+      : (data.spoke ? "Translation completed." : "");
+
+    if (data.spoke && data.sentence) speak(data.sentence);
+
+    if (sending) schedulePump(20);
+  };
+}
+
+function pump() {
+  if (!sending) return;
+
+  if (!ws || ws.readyState !== WebSocket.OPEN) {
+    connect();
+    schedulePump(200);
+    return;
+  }
+
+  if (frameInFlight) {
+    schedulePump(40);
+    return;
+  }
+
+  if (cam.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || !cam.videoWidth || !cam.videoHeight) {
+    schedulePump(100);
+    return;
+  }
+
+  try {
+    canvas.width = 640;
+    canvas.height = 480;
+    ctx.drawImage(cam, 0, 0, canvas.width, canvas.height);
+    const frame = canvas.toDataURL("image/jpeg", 0.7);
+
+    frameInFlight = true;
+    ws.send(JSON.stringify({frame}));
+
+    responseTimeout = setTimeout(() => {
+      if (frameInFlight) {
+        console.warn("Server response timeout.");
+        frameInFlight = false;
+        if (ws && ws.readyState === WebSocket.OPEN) ws.close();
+        schedulePump(200);
+      }
+    }, RESPONSE_TIMEOUT);
+  } catch (error) {
+    console.error("Frame error:", error);
+    frameInFlight = false;
+    schedulePump(200);
+  }
+}
+
+$("start").onclick = async () => {
+  if (cameraStarting || sending) return;
+  cameraStarting = true;
+  const button = $("start");
+  button.disabled = true;
+  button.textContent = "Starting camera…";
+
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw new Error("Camera API unavailable. Use localhost or HTTPS.");
+    }
+
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: {width:{ideal:640}, height:{ideal:480}, frameRate:{ideal:20}},
+      audio:false
+    });
+
+    cam.srcObject = stream;
+    await cam.play();
+
+    await new Promise((resolve, reject) => {
+      if (cam.readyState >= 2 && cam.videoWidth > 0) return resolve();
+      const timer = setTimeout(() => reject(new Error("Camera initialization timed out.")), 10000);
+      cam.onloadeddata = () => { clearTimeout(timer); resolve(); };
+    });
+
+    $("placeholder").hidden = true;
+    button.textContent = "Camera running";
+    sending = true;
+    frameInFlight = false;
+    connect();
+    schedulePump(100);
+    setConn("live", "camera active");
+  } catch (error) {
+    console.error("Camera error:", error);
+    button.disabled = false;
+    button.textContent = "Start camera";
+    $("placeholder").hidden = false;
+    $("placeholder").textContent = "Camera error: " + error.message;
+  } finally {
+    cameraStarting = false;
+  }
+};
+
+function stopCamera() {
+  sending = false;
+  frameInFlight = false;
+  stopPump();
+  if (cam.srcObject) {
+    cam.srcObject.getTracks().forEach(track => track.stop());
+    cam.srcObject = null;
+  }
+  $("start").disabled = false;
+  $("start").textContent = "Start camera";
+  $("placeholder").hidden = false;
+}
+
+$("finish").onclick = () => {
+  if (!sendCommand({cmd:"finish"})) return;
+  $("translationStatus").textContent = "Sending collected words to Groq…";
+};
+
+$("clear").onclick = () => {
+  sendCommand({cmd:"clear"});
+  sentenceBox.textContent = "";
+  latestSentence = "";
+  $("spelling").textContent = "—";
+  $("chipSource").hidden = true;
+  $("translationStatus").textContent = "";
+  renderGlosses([]);
+  $("hudPred").hidden = true;
+};
+
+$("backspace").onclick = () => sendCommand({cmd:"backspace"});
+$("speak").onclick = () => speak(latestSentence);
+
+$("send").onclick = () => {
+  const text = $("reply").value.trim();
+  if (!text) return;
+  $("replyOut").textContent = text;
+  speak(text);
+  $("reply").value = "";
+};
+
+$("reply").addEventListener("keydown", event => {
+  if (event.key === "Enter") $("send").click();
+});
+
+$("file").onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  $("fileNote").textContent = "Processing " + file.name + "…";
+
+  try {
+    const form = new FormData();
+    form.append("file", file);
+    const response = await fetch("/video", {method:"POST", body:form});
+    if (!response.ok) throw new Error("Video processing failed: " + response.status);
+    const data = await response.json();
+    renderGlosses(data.glosses || []);
+    sentenceBox.textContent = data.sentence || "(nothing recognized)";
+    latestSentence = data.sentence || "";
+    $("chipSource").hidden = false;
+    $("chipSource").textContent = "from file · " + (data.source || file.name);
+    $("fileNote").textContent = "Done. " + (data.segments || []).length + " segments analysed.";
+    speak(data.sentence);
+  } catch (error) {
+    console.error("Video upload error:", error);
+    $("fileNote").textContent = "Error: " + error.message;
+  }
+};
+
+connect();
+console.log("SignBridge AI initialized.");
+</script>
+</body>
+</html>

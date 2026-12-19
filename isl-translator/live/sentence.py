@@ -83,48 +83,150 @@ SYSTEM = (
 
 # --------------------------------------------------------------------------- LLM
 
-def _post(url, payload, headers, timeout=8):
-    req = urllib.request.Request(url, data=json.dumps(payload).encode(),
-                                 headers={"Content-Type": "application/json", **headers})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode())
+
+# --------------------------------------------------------------------------- LLM
+
+import urllib.error
+
+OLLAMA_URL = os.environ.get(
+    "OLLAMA_URL", "http://localhost:11434"
+).rstrip("/")
+
+OLLAMA_MODEL = os.environ.get(
+    "OLLAMA_MODEL", "qwen2.5:7b"
+)
+
+
+def _post(url, payload, headers=None, timeout=25):
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            **(headers or {})
+        }
+    )
+
+    with urllib.request.urlopen(req, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8"))
 
 
 def _lattice_text(glosses, alternatives=None):
-    """'I SICK[or WEAK] TODAY' - alternatives let the model fix a misread sign."""
+    """Convert recognized signs into a prompt with optional alternatives."""
     parts = []
+
     for i, gloss in enumerate(glosses):
-        alts = (alternatives or {}).get(i) or (alternatives or {}).get(gloss) or []
+        alts = (
+            (alternatives or {}).get(i)
+            or (alternatives or {}).get(gloss)
+            or []
+        )
+
         alts = [a for a in alts if a and a != gloss][:2]
-        parts.append(gloss.upper() + (f"[or {' or '.join(a.upper() for a in alts)}]"
-                                      if alts else ""))
+
+        parts.append(
+            gloss.upper()
+            + (
+                f"[or {' or '.join(a.upper() for a in alts)}]"
+                if alts else ""
+            )
+        )
+
     return " ".join(parts)
 
 
-def llm_sentence(glosses, alternatives=None, context="", timeout=8):
-    """A sentence from an LLM, or None when no key is set or the call fails."""
+def llm_sentence(glosses, alternatives=None, context="", timeout=25):
+    """Generate one English sentence using local Qwen through Ollama."""
+
     text = _lattice_text(glosses, alternatives)
+
     if context:
-        text = f"({context})\n{text}"
-    groq = os.environ.get("GROQ_API_KEY")
-    anthropic = os.environ.get("ANTHROPIC_API_KEY")
+        text = f"Conversation context: {context}\nSigns: {text}"
+
+    payload = {
+        "model": OLLAMA_MODEL,
+        "messages": [
+            {
+                "role": "system",
+                "content": SYSTEM
+            },
+            {
+                "role": "user",
+                "content": text
+            }
+        ],
+        "stream": False,
+        "keep_alive": "30m",
+        "options": {
+            "temperature": 0.1,
+            "num_predict": 100
+        }
+    }
+
     try:
-        if groq:
-            out = _post("https://api.groq.com/openai/v1/chat/completions",
-                        {"model": "openai/gpt-oss-20b", "temperature": 0.2, "max_tokens": 60,
-                         "messages": [{"role": "system", "content": SYSTEM},
-                                      {"role": "user", "content": text}]},
-                        {"Authorization": f"Bearer {groq}"}, timeout)
-            return out["choices"][0]["message"]["content"].strip()
-        if anthropic:
-            out = _post("https://api.anthropic.com/v1/messages",
-                        {"model": "claude-haiku-4-5", "max_tokens": 60, "system": SYSTEM,
-                         "messages": [{"role": "user", "content": text}]},
-                        {"x-api-key": anthropic, "anthropic-version": "2023-06-01"}, timeout)
-            return out["content"][0]["text"].strip()
-    except (urllib.error.URLError, KeyError, ValueError, TimeoutError, OSError):
-        return None
+        result = _post(
+            f"{OLLAMA_URL}/api/chat",
+            payload,
+            timeout=timeout
+        )
+
+        answer = result.get("message", {}).get("content", "").strip()
+
+        if answer:
+            return answer
+
+        print("[OLLAMA] Empty response from Qwen", flush=True)
+
+    except (urllib.error.URLError, urllib.error.HTTPError,
+            KeyError, ValueError, TimeoutError, OSError) as exc:
+
+        print(f"[OLLAMA ERROR] {exc}", flush=True)
+
     return None
+
+
+# def _post(url, payload, headers, timeout=8):
+#     req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+#                                  headers={"Content-Type": "application/json", **headers})
+#     with urllib.request.urlopen(req, timeout=timeout) as r:
+#         return json.loads(r.read().decode())
+
+
+# def _lattice_text(glosses, alternatives=None):
+#     """'I SICK[or WEAK] TODAY' - alternatives let the model fix a misread sign."""
+#     parts = []
+#     for i, gloss in enumerate(glosses):
+#         alts = (alternatives or {}).get(i) or (alternatives or {}).get(gloss) or []
+#         alts = [a for a in alts if a and a != gloss][:2]
+#         parts.append(gloss.upper() + (f"[or {' or '.join(a.upper() for a in alts)}]"
+#                                       if alts else ""))
+#     return " ".join(parts)
+
+
+# def llm_sentence(glosses, alternatives=None, context="", timeout=8):
+#     """A sentence from an LLM, or None when no key is set or the call fails."""
+#     text = _lattice_text(glosses, alternatives)
+#     if context:
+#         text = f"({context})\n{text}"
+#     groq = os.environ.get("GROQ_API_KEY")
+#     anthropic = os.environ.get("ANTHROPIC_API_KEY")
+#     try:
+#         if groq:
+#             out = _post("https://api.groq.com/openai/v1/chat/completions",
+#                         {"model": "openai/gpt-oss-20b", "temperature": 0.2, "max_tokens": 60,
+#                          "messages": [{"role": "system", "content": SYSTEM},
+#                                       {"role": "user", "content": text}]},
+#                         {"Authorization": f"Bearer {groq}"}, timeout)
+#             return out["choices"][0]["message"]["content"].strip()
+#         if anthropic:
+#             out = _post("https://api.anthropic.com/v1/messages",
+#                         {"model": "claude-haiku-4-5", "max_tokens": 60, "system": SYSTEM,
+#                          "messages": [{"role": "user", "content": text}]},
+#                         {"x-api-key": anthropic, "anthropic-version": "2023-06-01"}, timeout)
+#             return out["content"][0]["text"].strip()
+#     except (urllib.error.URLError, KeyError, ValueError, TimeoutError, OSError):
+#         return None
+#     return None
 
 
 # ------------------------------------------------------------------- slot filling
@@ -621,16 +723,42 @@ def _negate(clause, be, have, third, tense):
     return f"{helper} {BASE_FORM.get(first, first)}{rest}"
 
 
+# def build(glosses, use_llm=True, alternatives=None, context=""):
+#     """Returns (sentence, source) where source is 'llm' or 'rules'."""
+#     glosses = [g for g in glosses if g and g != "idle"]
+#     if not glosses:
+#         return "", "rules"
+#     if use_llm:
+#         out = llm_sentence(glosses, alternatives=alternatives, context=context)
+#         if out:
+#             return out, "llm"
+#     return rule_sentence(glosses), "rules"
+
+
 def build(glosses, use_llm=True, alternatives=None, context=""):
-    """Returns (sentence, source) where source is 'llm' or 'rules'."""
+    """Return (sentence, source). Qwen is the primary translator."""
+
     glosses = [g for g in glosses if g and g != "idle"]
+
     if not glosses:
-        return "", "rules"
+        return "", "none"
+
     if use_llm:
-        out = llm_sentence(glosses, alternatives=alternatives, context=context)
+        out = llm_sentence(
+            glosses,
+            alternatives=alternatives,
+            context=context
+        )
+
         if out:
-            return out, "llm"
+            return out, f"ollama:{OLLAMA_MODEL}"
+
+        # Keep the application usable if Ollama is unavailable.
+        # The source explicitly identifies the fallback.
+        print("[TRANSLATION] Using rule-based fallback", flush=True)
+
     return rule_sentence(glosses), "rules"
+
 
 
 def spelled_sentence(word, kind="name"):

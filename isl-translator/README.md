@@ -9,6 +9,7 @@ isl-translator/
 ├── backend/      FastAPI service: REST + WebSocket
 ├── live/         ML lab: word signs — data, training, evaluation, pipeline
 ├── fingerspell/  letters A-Z and 0-10: recorder, features, trainer, live speller
+├── mobile/       Socket.IO bridge: the Synaera Android app on this same pipeline
 └── track1_isign/ research track: pose-to-text reproduction of arXiv 2609.12993
 ```
 
