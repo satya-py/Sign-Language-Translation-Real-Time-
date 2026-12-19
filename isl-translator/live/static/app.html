@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SignBridge AI — Live ISL Translator</title>
+<title data-i18n="doc.title.app">SignBridge AI — Live ISL Translator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -21,19 +21,30 @@
 <header class="appbar">
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">SB</div>
-    <div><h1>SignBridge AI</h1><p>Indian Sign Language → English, live at the bedside</p></div>
+    <div><h1>SignBridge AI</h1><p data-i18n="brand.tagline.app">Indian Sign Language → English, live at the bedside</p></div>
   </div>
-  <nav><a href="/" class="active">Translator</a><a href="/learn">Learn the signs</a></nav>
+  <div class="appbar-right">
+    <div class="lang-switch" id="langSwitch" role="group" data-i18n-aria="lang.aria">
+      <button class="lang-btn active" type="button" data-lang="english" aria-pressed="true">English</button>
+      <button class="lang-btn" type="button" data-lang="hindi" aria-pressed="false">हिन्दी</button>
+      <button class="lang-btn" type="button" data-lang="tamil" aria-pressed="false">தமிழ்</button>
+      <button class="lang-btn" type="button" data-lang="telugu" aria-pressed="false">తెలుగు</button>
+    </div>
+    <nav>
+      <a href="/" class="active" data-i18n="nav.translator">Translator</a>
+      <a href="/learn" data-i18n="nav.learn">Learn the signs</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 <div class="split">
 <section>
   <div class="card">
-    <div class="label">Patient camera</div>
+    <div class="label" data-i18n="label.camera">Patient camera</div>
     <div class="stage">
       <video id="cam" autoplay playsinline muted></video>
-      <div class="placeholder" id="placeholder">
+      <div class="placeholder" id="placeholder" data-i18n="placeholder.camera">
         Press <b>Start camera</b> and sign in front of the lens.<br>
         Keep your hands visible.
       </div>
@@ -44,49 +55,44 @@
       </div>
     </div>
 
-    <div class="label" style="margin-top:14px">Recognition mode</div>
+    <div class="label" style="margin-top:14px" data-i18n="label.mode">Recognition mode</div>
     <div class="mode-row">
-      <button class="mode-btn active" id="signMode" type="button">Sign recognition</button>
-      <button class="mode-btn" id="letterMode" type="button">Fingerspelling (A–Z / 0–9)</button>
+      <button class="mode-btn active" id="signMode" type="button" data-i18n="mode.signs">Sign recognition</button>
+      <button class="mode-btn" id="letterMode" type="button" data-i18n="mode.letters">Fingerspelling (A–Z / 0–9)</button>
     </div>
     <p class="mode-help" id="modeHelp">Show a complete sign. Recognized words are collected until you finish the sentence.</p>
 
-    <div class="label">Current spelled word</div>
+    <div class="label" data-i18n="label.spelling">Current spelled word</div>
     <div class="spelling-preview" id="spelling">—</div>
 
     <div class="controls">
-      <button class="btn-primary" id="start">Start camera</button>
-      <button class="btn-secondary" id="finish">Finish sentence</button>
-      <button class="btn-secondary" id="speak">Speak aloud</button>
-      <button class="btn-danger" id="clear">Clear</button>
-      <button class="btn-secondary" id="backspace">Backspace</button>
+      <button class="btn-primary" id="start" data-i18n="btn.start">Start camera</button>
+      <button class="btn-secondary" id="finish" data-i18n="btn.finish">Finish sentence</button>
+      <button class="btn-secondary" id="speak" data-i18n="btn.speak">Speak aloud</button>
+      <button class="btn-danger" id="clear" data-i18n="btn.clear">Clear</button>
+      <button class="btn-secondary" id="backspace" data-i18n="btn.backspace">Backspace</button>
     </div>
-    <p class="note" style="margin-bottom:0">
+    <p class="note" style="margin-bottom:0" data-i18n="note.modes">
       Switch modes as needed. Switching away from fingerspelling closes the current word.
       Press <b>Finish sentence</b> to send all collected words to Groq.
     </p>
   </div>
 
   <div class="card">
-    <div class="label">No camera? Test with a recorded clip</div>
+    <div class="label" data-i18n="label.clip">No camera? Test with a recorded clip</div>
     <input type="file" id="file" accept="video/*" aria-label="Upload a sign language video">
-    <p class="note" id="fileNote" style="margin-bottom:0">Uploaded clips use the sign-recognition model.</p>
+    <p class="note" id="fileNote" style="margin-bottom:0" data-i18n="note.clip">Uploaded clips use the sign-recognition model.</p>
   </div>
 </section>
 
 <section>
   <div class="card" aria-live="polite">
-    <div class="label">Collected signs and spelled words</div>
+    <div class="label" data-i18n="label.glosses">Collected signs and spelled words</div>
     <div class="glosses" id="glosses"></div>
-    <div class="label" style="margin-top:20px">Select display language</div>
-    <select id="languageSelect" aria-label="Select translation language"
-            style="width:100%;padding:12px;border:1px solid #b9c5d5;
-            border-radius:10px;margin:8px 0 14px;font-size:1rem;">
-      <option value="english">English</option>
-      <option value="hindi">हिन्दी (Hindi)</option>
-      <option value="telugu">తెలుగు (Telugu)</option>
-    </select>
-    <div class="label">Final sentence</div>
+    <div class="label" style="margin-top:20px" data-i18n="label.sentence">Final sentence</div>
+    <p class="note" style="margin-bottom:0" data-i18n="note.language">
+      The final sentence follows the language chosen at the top of the page.
+    </p>
     <div class="sentence" id="sentence"></div>
     <div class="meta">
       <span class="chip" id="chipState">waiting</span>
@@ -97,31 +103,33 @@
   </div>
 
   <div class="card">
-    <div class="label">Doctor's reply — shown large for the patient</div>
+    <div class="label" data-i18n="label.reply">Doctor's reply — shown large for the patient</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-      <input type="text" id="reply" placeholder="Type your reply…" style="flex:1;min-width:220px" aria-label="Doctor's reply">
-      <button class="btn-primary" id="send">Show</button>
+      <input type="text" id="reply" data-i18n-placeholder="reply.placeholder" placeholder="Type your reply…" style="flex:1;min-width:220px" aria-label="Doctor's reply">
+      <button class="btn-primary" id="send" data-i18n="btn.show">Show</button>
     </div>
     <div class="reply-out" id="replyOut"></div>
-    <p class="note" style="margin-bottom:0">
+    <p class="note" style="margin-bottom:0" data-i18n="note.reply">
       Assistive communication demo. Confirm clinical details with the patient.
     </p>
   </div>
 
   <div class="card">
-    <div class="label">Signs this model knows</div>
+    <div class="label" data-i18n="label.vocab">Signs this model knows</div>
     <p class="vocab" id="vocab">loading…</p>
-    <p class="note">Fingerspelling model recognizes digits 0–9 and letters A–Z.</p>
+    <p class="note" data-i18n="note.vocab">Fingerspelling model recognizes digits 0–9 and letters A–Z.</p>
   </div>
 </section>
 </div>
 </main>
 
-<footer>Assistive demo, not a medical device. Verify translated meaning with the signer.</footer>
+<footer data-i18n="footer.app">Assistive demo, not a medical device. Verify translated meaning with the signer.</footer>
 
+<script src="/static/i18n.js"></script>
 <script>
 "use strict";
 
+const SB = window.SB;
 const $ = id => document.getElementById(id);
 const cam = $("cam");
 const glossBox = $("glosses");
@@ -140,11 +148,23 @@ let shownGlosses = [];
 let currentMode = "signs";
 let latestSentence = "";
 let latestEnglishSentence = "";
-let currentLanguage = "english";
+let currentLanguage = SB.current();
 let translationRequestId = 0;
+
+let vocabWords = [];
+let vocabByLanguage = {};
+let glossTranslations = {};
+let glossBatchInFlight = false;
+let currentAudio = null;
 
 const FRAME_INTERVAL = 50;
 const RESPONSE_TIMEOUT = 10000;
+
+function translateState(state) {
+  const key = "state." + state;
+  const value = SB.t(key);
+  return value === key ? state : value;
+}
 
 function setConn(state, text) {
   $("chipConn").textContent = text;
@@ -152,24 +172,111 @@ function setConn(state, text) {
 }
 
 function setCameraStatus(state) {
-  $("hudState").textContent = state;
-  $("chipState").textContent = state;
+  const label = translateState(state);
+  $("hudState").textContent = label;
+  $("chipState").textContent = label;
   const live = state === "signing" || state === "fingerspelling";
   $("hudState").className = "pill " + (live ? "live" : "");
   $("chipState").className = "chip " + (live ? "live" : "");
 }
 
-function renderGlosses(list) {
+function glossDisplayText(token) {
+  const english = String(token).replace(/_/g, " ");
+  if (currentLanguage === "english") return english.toUpperCase();
+  const translated = glossTranslations[english];
+  return translated || english.toUpperCase();
+}
+
+function renderGlosses(list, force) {
   if (!Array.isArray(list)) return;
-  if (JSON.stringify(list) === JSON.stringify(shownGlosses)) return;
+  const unchanged = JSON.stringify(list) === JSON.stringify(shownGlosses);
+  if (unchanged && !force) return;
   glossBox.innerHTML = "";
   list.forEach(word => {
     const el = document.createElement("span");
     el.className = "gloss";
-    el.textContent = String(word).toUpperCase().replace(/_/g, " ");
+    el.textContent = glossDisplayText(word);
     glossBox.appendChild(el);
   });
   shownGlosses = list.slice();
+  requestGlossTranslations();
+}
+
+function requestGlossTranslations() {
+  if (currentLanguage === "english" || glossBatchInFlight) return;
+
+  const pending = [];
+  shownGlosses.forEach(token => {
+    const english = String(token).replace(/_/g, " ");
+    if (!glossTranslations[english] && !pending.includes(english)) {
+      pending.push(english);
+    }
+  });
+  if (!pending.length) return;
+
+  glossBatchInFlight = true;
+  fetch("/translate-batch", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ items: pending, language: currentLanguage })
+  })
+    .then(response => {
+      if (!response.ok) throw new Error("batch translation failed");
+      return response.json();
+    })
+    .then(data => {
+      pending.forEach((word, index) => {
+        const value = data.translations && data.translations[index];
+        if (value) glossTranslations[word] = value;
+      });
+    })
+    .catch(error => console.error("Gloss translation error:", error))
+    .finally(() => {
+      glossBatchInFlight = false;
+      renderGlosses(shownGlosses, true);
+    });
+}
+
+function renderVocab() {
+  if (!vocabWords.length) return;
+  if (currentLanguage === "english" || !vocabByLanguage[currentLanguage]) {
+    $("vocab").textContent =
+      vocabWords.map(w => w.replace(/_/g, " ")).join(" · ");
+    return;
+  }
+  $("vocab").textContent = vocabByLanguage[currentLanguage].join(" · ");
+}
+
+function translateVocab() {
+  if (currentLanguage === "english" || !vocabWords.length) {
+    renderVocab();
+    return;
+  }
+  if (vocabByLanguage[currentLanguage]) {
+    renderVocab();
+    return;
+  }
+
+  const items = vocabWords.map(w => w.replace(/_/g, " "));
+  fetch("/translate-batch", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ items, language: currentLanguage })
+  })
+    .then(response => {
+      if (!response.ok) throw new Error("vocab translation failed");
+      return response.json();
+    })
+    .then(data => {
+      vocabByLanguage[currentLanguage] = data.translations.map(
+        (value, index) => value || items[index]
+      );
+      renderVocab();
+    })
+    .catch(error => {
+      console.error("Vocab translation error:", error);
+      renderVocab();
+    });
 }
 
 async function translateForDisplay(language) {
@@ -181,12 +288,13 @@ async function translateForDisplay(language) {
   if (language === "english") {
     latestSentence = latestEnglishSentence;
     sentenceBox.textContent = latestSentence;
-    $("translationStatus").textContent = "English selected.";
+    $("translationStatus").textContent = SB.t("status.englishSelected");
     return;
   }
 
-  sentenceBox.textContent = "Translating...";
-  $("translationStatus").textContent = "Translating into " + language + "...";
+  sentenceBox.textContent = SB.t("status.translating");
+  $("translationStatus").textContent =
+    SB.t("status.translatingInto", {lang: SB.nativeName(language)});
 
   try {
     const response = await fetch("/translate", {
@@ -207,32 +315,62 @@ async function translateForDisplay(language) {
 
     latestSentence = data.sentence;
     sentenceBox.textContent = latestSentence;
-    $("translationStatus").textContent = "Translation completed.";
+    $("translationStatus").textContent = SB.t("status.translationDone");
   } catch (error) {
     if (requestId !== translationRequestId) return;
 
     latestSentence = latestEnglishSentence;
     sentenceBox.textContent = latestEnglishSentence;
-    $("translationStatus").textContent =
-      "Translation failed. Showing the original English sentence.";
+    $("translationStatus").textContent = SB.t("status.translationFailed");
     console.error("Display translation error:", error);
   }
 }
 
-function speak(text) {
+function stopSpeaking() {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+  if ("speechSynthesis" in window) {
+    try { speechSynthesis.cancel(); } catch (error) { /* ignore */ }
+  }
+}
+
+function speakWithBrowser(text) {
   if (!text || !("speechSynthesis" in window)) return;
   try {
     const utterance = new SpeechSynthesisUtterance(text);
-    const voiceLanguages = {
-      english: "en-IN",
-      hindi: "hi-IN",
-      telugu: "te-IN"
-    };
-    utterance.lang = voiceLanguages[currentLanguage] || "en-IN";
-    speechSynthesis.cancel();
+    utterance.lang = SB.speechTag();
     speechSynthesis.speak(utterance);
   } catch (error) {
-    console.error("Speech error:", error);
+    console.error("Browser speech error:", error);
+  }
+}
+
+async function speak(text) {
+  if (!text) return;
+  stopSpeaking();
+
+  try {
+    const response = await fetch("/tts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: text, language: currentLanguage })
+    });
+    if (!response.ok) throw new Error("TTS request failed: " + response.status);
+
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const audio = new Audio(url);
+    currentAudio = audio;
+    audio.onended = audio.onerror = () => {
+      URL.revokeObjectURL(url);
+      if (currentAudio === audio) currentAudio = null;
+    };
+    await audio.play();
+  } catch (error) {
+    console.error("Edge TTS failed, using browser speech:", error);
+    speakWithBrowser(text);
   }
 }
 
@@ -257,7 +395,7 @@ function sendCommand(payload) {
     ws.send(JSON.stringify(payload));
     return true;
   }
-  setConn("err", "server disconnected");
+  setConn("err", SB.t("conn.serverDown"));
   return false;
 }
 
@@ -266,9 +404,7 @@ function setMode(mode) {
   currentMode = mode;
   $("signMode").classList.toggle("active", mode === "signs");
   $("letterMode").classList.toggle("active", mode === "letters");
-  $("modeHelp").textContent = mode === "signs"
-    ? "Show a complete sign. Recognized words are collected until you finish the sentence."
-    : "Hold a handshape steadily until a letter is accepted. Briefly remove your hand to repeat the same letter.";
+  $("modeHelp").textContent = SB.t(mode === "signs" ? "help.signs" : "help.letters");
   $("hudPred").hidden = true;
   sendCommand({cmd:"mode", mode});
 }
@@ -276,18 +412,39 @@ function setMode(mode) {
 $("signMode").onclick = () => setMode("signs");
 $("letterMode").onclick = () => setMode("letters");
 
-$("languageSelect").addEventListener("change", event => {
-  translateForDisplay(event.target.value);
+function applyLanguage(language) {
+  currentLanguage = language;
+  stopSpeaking();
+  $("modeHelp").textContent =
+    SB.t(currentMode === "signs" ? "help.signs" : "help.letters");
+  $("start").textContent =
+    sending ? SB.t("btn.start.live") : SB.t("btn.start");
+  $("hudState").textContent = translateState($("hudState").dataset.state || "waiting");
+  $("chipState").textContent = translateState($("chipState").dataset.state || "waiting");
+  glossTranslations = {};
+  translateVocab();
+  renderGlosses(shownGlosses, true);
+  if (latestEnglishSentence) {
+    translateForDisplay(language);
+  } else {
+    latestSentence = "";
+    sentenceBox.textContent = "";
+  }
+}
+
+document.addEventListener("sb:languagechange", event => {
+  applyLanguage(event.detail.language);
 });
 
 function connect() {
   if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
 
+  setConn("warn", SB.t("conn.connecting"));
   const protocol = location.protocol === "https:" ? "wss://" : "ws://";
   ws = new WebSocket(protocol + location.host + "/ws");
 
   ws.onopen = () => {
-    setConn("live", "connected");
+    setConn("live", SB.t("conn.connected"));
     if (sending) schedulePump(50);
   };
 
@@ -295,14 +452,14 @@ function connect() {
     frameInFlight = false;
     if (responseTimeout !== null) clearTimeout(responseTimeout);
     responseTimeout = null;
-    setConn("err", "reconnecting…");
+    setConn("err", SB.t("conn.reconnecting"));
     if (sending) schedulePump(200);
     setTimeout(connect, 1500);
   };
 
   ws.onerror = error => {
     console.error("WebSocket error:", error);
-    setConn("err", "connection error");
+    setConn("err", SB.t("conn.error"));
   };
 
   ws.onmessage = async event => {
@@ -316,12 +473,13 @@ function connect() {
 
     if (data.error) {
       $("translationStatus").textContent = data.error;
-      setConn("err", "model error");
+      setConn("err", SB.t("conn.modelError"));
       return;
     }
 
     if (data.vocab) {
-      $("vocab").textContent = data.vocab.map(w => w.replace(/_/g, " ")).join(" · ");
+      vocabWords = data.vocab.slice();
+      translateVocab();
       return;
     }
 
@@ -333,6 +491,8 @@ function connect() {
       currentMode = data.mode;
       $("signMode").classList.toggle("active", currentMode === "signs");
       $("letterMode").classList.toggle("active", currentMode === "letters");
+      $("modeHelp").textContent =
+        SB.t(currentMode === "signs" ? "help.signs" : "help.letters");
     }
 
     if (data.glosses !== undefined) renderGlosses(data.glosses);
@@ -353,12 +513,16 @@ function connect() {
 
     if (data.source) {
       $("chipSource").hidden = false;
-      $("chipSource").textContent = "translation · " + data.source;
+      $("chipSource").textContent = SB.t("chip.sourcePrefix") + data.source;
     } else {
       $("chipSource").hidden = true;
     }
 
-    if (data.state) setCameraStatus(data.state);
+    if (data.state) {
+      $("hudState").dataset.state = data.state;
+      $("chipState").dataset.state = data.state;
+      setCameraStatus(data.state);
+    }
 
     if (data.last) {
       const pct = Math.round(data.last.prob * 100);
@@ -373,8 +537,8 @@ function connect() {
     }
 
     $("translationStatus").textContent = data.translating
-      ? "Groq is reconstructing your sentence…"
-      : (data.spoke ? "Translation completed." : "");
+      ? SB.t("status.groqWorking")
+      : (data.spoke ? SB.t("status.translationDone") : "");
 
     if (data.spoke && data.sentence) speak(latestSentence);
 
@@ -430,7 +594,7 @@ $("start").onclick = async () => {
   cameraStarting = true;
   const button = $("start");
   button.disabled = true;
-  button.textContent = "Starting camera…";
+  button.textContent = SB.t("btn.start.busy");
 
   try {
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -452,18 +616,18 @@ $("start").onclick = async () => {
     });
 
     $("placeholder").hidden = true;
-    button.textContent = "Camera running";
+    button.textContent = SB.t("btn.start.live");
     sending = true;
     frameInFlight = false;
     connect();
     schedulePump(100);
-    setConn("live", "camera active");
+    setConn("live", SB.t("conn.cameraActive"));
   } catch (error) {
     console.error("Camera error:", error);
     button.disabled = false;
-    button.textContent = "Start camera";
+    button.textContent = SB.t("btn.start");
     $("placeholder").hidden = false;
-    $("placeholder").textContent = "Camera error: " + error.message;
+    $("placeholder").textContent = SB.t("err.camera") + error.message;
   } finally {
     cameraStarting = false;
   }
@@ -478,17 +642,18 @@ function stopCamera() {
     cam.srcObject = null;
   }
   $("start").disabled = false;
-  $("start").textContent = "Start camera";
+  $("start").textContent = SB.t("btn.start");
   $("placeholder").hidden = false;
 }
 
 $("finish").onclick = () => {
   if (!sendCommand({cmd:"finish"})) return;
-  $("translationStatus").textContent = "Sending collected words to Groq…";
+  $("translationStatus").textContent = SB.t("status.sendingGroq");
 };
 
 $("clear").onclick = () => {
   sendCommand({cmd:"clear"});
+  stopSpeaking();
   sentenceBox.textContent = "";
   latestSentence = "";
   latestEnglishSentence = "";
@@ -518,7 +683,7 @@ $("reply").addEventListener("keydown", event => {
 $("file").onchange = async event => {
   const file = event.target.files[0];
   if (!file) return;
-  $("fileNote").textContent = "Processing " + file.name + "…";
+  $("fileNote").textContent = SB.t("file.processing", {name: file.name});
 
   try {
     const form = new FormData();
@@ -530,18 +695,23 @@ $("file").onchange = async event => {
     latestEnglishSentence = data.sentence || "";
     await translateForDisplay(currentLanguage);
     if (!latestEnglishSentence) {
-      sentenceBox.textContent = "(nothing recognized)";
+      sentenceBox.textContent = SB.t("status.nothing");
     }
     $("chipSource").hidden = false;
-    $("chipSource").textContent = "from file · " + (data.source || file.name);
-    $("fileNote").textContent = "Done. " + (data.segments || []).length + " segments analysed.";
+    $("chipSource").textContent =
+      SB.t("chip.filePrefix") + (data.source || file.name);
+    $("fileNote").textContent =
+      SB.t("file.done", {n: (data.segments || []).length});
     speak(latestSentence);
   } catch (error) {
     console.error("Video upload error:", error);
-    $("fileNote").textContent = "Error: " + error.message;
+    $("fileNote").textContent = SB.t("err.prefix") + error.message;
   }
 };
 
+SB.init();
+$("modeHelp").textContent = SB.t("help.signs");
+translateVocab();
 connect();
 console.log("SignBridge AI initialized.");
 </script>

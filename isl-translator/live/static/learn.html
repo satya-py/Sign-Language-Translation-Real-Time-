@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learn the signs — SignBridge AI</title>
+<title data-i18n="doc.title.learn">Learn the signs — SignBridge AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -15,46 +15,54 @@
     <div class="brand-mark" aria-hidden="true">SB</div>
     <div>
       <h1>SignBridge AI</h1>
-      <p>Learn a sign, then try it on the translator</p>
+      <p data-i18n="brand.tagline.learn">Learn a sign, then try it on the translator</p>
     </div>
   </div>
-  <nav>
-    <a href="/">Translator</a>
-    <a href="/learn" class="active">Learn the signs</a>
-  </nav>
+  <div class="appbar-right">
+    <div class="lang-switch" id="langSwitch" role="group" data-i18n-aria="lang.aria">
+      <button class="lang-btn active" type="button" data-lang="english" aria-pressed="true">English</button>
+      <button class="lang-btn" type="button" data-lang="hindi" aria-pressed="false">हिन्दी</button>
+      <button class="lang-btn" type="button" data-lang="tamil" aria-pressed="false">தமிழ்</button>
+      <button class="lang-btn" type="button" data-lang="telugu" aria-pressed="false">తెలుగు</button>
+    </div>
+    <nav>
+      <a href="/" data-i18n="nav.translator">Translator</a>
+      <a href="/learn" class="active" data-i18n="nav.learn">Learn the signs</a>
+    </nav>
+  </div>
 </header>
 
 <main>
   <div class="hero card">
-    <h2>Copy these signs in front of the camera</h2>
-    <p class="note" style="font-size:16px; line-height:24px">
+    <h2 data-i18n="learn.hero.title">Copy these signs in front of the camera</h2>
+    <p class="note" style="font-size:16px; line-height:24px" data-i18n="learn.hero.note">
       Every clip below is signed by a deaf signer from the INCLUDE dataset. Press a tile to
       play it on a loop, copy the movement, then <b>drop your hands and wait about a second</b>
       so the system knows the sign has finished. After two seconds of stillness the English
       sentence is built.
     </p>
     <div style="max-width:360px; margin-top:12px">
-      <label class="sr-only" for="q">Search a sign</label>
-      <input type="search" id="q" placeholder="Search a sign…">
+      <label class="sr-only" for="q" data-i18n="learn.ariaSearch">Search a sign</label>
+      <input type="search" id="q" data-i18n-placeholder="learn.searchPlaceholder" placeholder="Search a sign…">
     </div>
   </div>
 
   <div class="card">
-    <h2>Sentences to try</h2>
-    <p class="note">Sign the words in this order, pausing between each one.</p>
+    <h2 data-i18n="learn.phrasesTitle">Sentences to try</h2>
+    <p class="note" data-i18n="learn.phrasesNote">Sign the words in this order, pausing between each one.</p>
     <table class="phrases">
-      <tr><td class="sign">HELLO → HOW ARE YOU</td><td>Hello, how are you?</td></tr>
-      <tr><td class="sign">I → SICK → TODAY</td><td>I am sick today.</td></tr>
-      <tr><td class="sign">I → HOT → NIGHT</td><td>I have a fever at night.</td></tr>
-      <tr><td class="sign">I → WEAK → MORNING</td><td>I am weak in the morning.</td></tr>
-      <tr><td class="sign">I → COLD → NIGHT</td><td>I am feeling cold at night.</td></tr>
-      <tr><td class="sign">I → MEDICINE</td><td>I need medicine.</td></tr>
-      <tr><td class="sign">I → BATHROOM</td><td>I am going to the bathroom.</td></tr>
-      <tr><td class="sign">MOTHER → SICK → YESTERDAY</td><td>My mother was sick yesterday.</td></tr>
-      <tr><td class="sign">PATIENT → BED → WEAK</td><td>The patient is in bed and weak.</td></tr>
-      <tr><td class="sign">THANK YOU</td><td>Thank you.</td></tr>
+      <tr><td class="sign">HELLO → HOW ARE YOU</td><td class="meaning" data-phrase="0">Hello, how are you?</td></tr>
+      <tr><td class="sign">I → SICK → TODAY</td><td class="meaning" data-phrase="1">I am sick today.</td></tr>
+      <tr><td class="sign">I → HOT → NIGHT</td><td class="meaning" data-phrase="2">I have a fever at night.</td></tr>
+      <tr><td class="sign">I → WEAK → MORNING</td><td class="meaning" data-phrase="3">I am weak in the morning.</td></tr>
+      <tr><td class="sign">I → COLD → NIGHT</td><td class="meaning" data-phrase="4">I am feeling cold at night.</td></tr>
+      <tr><td class="sign">I → MEDICINE</td><td class="meaning" data-phrase="5">I need medicine.</td></tr>
+      <tr><td class="sign">I → BATHROOM</td><td class="meaning" data-phrase="6">I am going to the bathroom.</td></tr>
+      <tr><td class="sign">MOTHER → SICK → YESTERDAY</td><td class="meaning" data-phrase="7">My mother was sick yesterday.</td></tr>
+      <tr><td class="sign">PATIENT → BED → WEAK</td><td class="meaning" data-phrase="8">The patient is in bed and weak.</td></tr>
+      <tr><td class="sign">THANK YOU</td><td class="meaning" data-phrase="9">Thank you.</td></tr>
     </table>
-    <p class="note" style="margin-bottom:0">
+    <p class="note" style="margin-bottom:0" data-i18n="learn.contextNote">
       ISL has no separate sign for several clinical words, so the nearest sign is read in
       context: <b>HOT = fever</b>, <b>COLD = chills</b>, <b>BAD = not feeling well</b>.
     </p>
@@ -66,15 +74,131 @@
   </div>
 </main>
 
-<footer>
+<footer data-i18n="footer.learn">
   Reference videos: INCLUDE dataset (AI4Bharat), CC BY 4.0 — signed by deaf signers.
 </footer>
 
+<script src="/static/i18n.js"></script>
 <script>
+"use strict";
+
+const SB = window.SB;
 const grid = document.getElementById('grid');
+const PHRASES = [
+  "Hello, how are you?",
+  "I am sick today.",
+  "I have a fever at night.",
+  "I am weak in the morning.",
+  "I am feeling cold at night.",
+  "I need medicine.",
+  "I am going to the bathroom.",
+  "My mother was sick yesterday.",
+  "The patient is in bed and weak.",
+  "Thank you."
+];
+
+let galleryItems = [];
+const tileWords = [];      // {word, element}
+const tileSubs = [];       // {seconds, element}
+const wordTranslations = {};   // language -> {word: text}
+const phraseTranslations = {}; // language -> [sentences]
+let translationInFlight = false;
+
+function renderCount() {
+  document.getElementById('count').textContent =
+    galleryItems.length
+      ? SB.t('learn.library', {n: galleryItems.length})
+      : document.getElementById('count').textContent;
+}
+
+function renderTiles(language) {
+  tileWords.forEach(entry => {
+    const english = entry.word.replace(/_/g, ' ');
+    const translated = wordTranslations[language] &&
+      wordTranslations[language][entry.word];
+    entry.element.textContent = (translated || english).toUpperCase();
+  });
+  tileSubs.forEach(entry => {
+    entry.element.textContent = SB.t('learn.sub', {n: entry.seconds});
+  });
+}
+
+function translateBatch(items, language) {
+  return fetch('/translate-batch', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({items, language})
+  }).then(response => {
+    if (!response.ok) throw new Error('batch translation failed');
+    return response.json();
+  });
+}
+
+function applyLanguage(language) {
+  if (language === 'english') {
+    renderTiles('english');
+    document.querySelectorAll('[data-phrase]').forEach(cell => {
+      cell.textContent = PHRASES[Number(cell.dataset.phrase)];
+    });
+    return;
+  }
+
+  if (translationInFlight) return;
+
+  const needWords = !wordTranslations[language];
+  const needPhrases = !phraseTranslations[language];
+  if (!needWords && !needPhrases) {
+    renderTiles(language);
+    document.querySelectorAll('[data-phrase]').forEach(cell => {
+      const translated = phraseTranslations[language][Number(cell.dataset.phrase)];
+      if (translated) cell.textContent = translated;
+    });
+    return;
+  }
+
+  translationInFlight = true;
+  const items = [];
+  if (needWords) {
+    galleryItems.forEach(it => items.push(it.word.replace(/_/g, ' ')));
+  }
+  if (needPhrases) PHRASES.forEach(sentence => items.push(sentence));
+
+  translateBatch(items, language)
+    .then(data => {
+      let cursor = 0;
+      if (needWords) {
+        wordTranslations[language] = {};
+        galleryItems.forEach(it => {
+          wordTranslations[language][it.word] =
+            data.translations[cursor++] || it.word.replace(/_/g, ' ');
+        });
+      }
+      if (needPhrases) {
+        phraseTranslations[language] = PHRASES.map(
+          () => data.translations[cursor++] || ''
+        );
+      }
+      renderTiles(language);
+      document.querySelectorAll('[data-phrase]').forEach(cell => {
+        const translated =
+          phraseTranslations[language][Number(cell.dataset.phrase)];
+        if (translated) cell.textContent = translated;
+      });
+    })
+    .catch(error => {
+      console.error('Learn page translation error:', error);
+      renderTiles('english');
+    })
+    .finally(() => { translationInFlight = false; });
+}
+
+document.addEventListener('sb:languagechange', event => {
+  applyLanguage(event.detail.language);
+});
 
 fetch('/gallery').then(r => r.json()).then(items => {
-  document.getElementById('count').textContent = 'Sign library — ' + items.length + ' signs';
+  galleryItems = items;
+  renderCount();
   items.forEach(it => {
     const tile = document.createElement('div');
     tile.className = 'tile';
@@ -102,7 +226,11 @@ fetch('/gallery').then(r => r.json()).then(items => {
     sub.textContent = it.seconds + 's · tap to play';
     tile.append(frame, word, sub);
     grid.appendChild(tile);
+    tileWords.push({word: it.word, element: word});
+    tileSubs.push({seconds: it.seconds, element: sub});
   });
+  renderTiles(SB.current());
+  applyLanguage(SB.current());
 });
 
 document.getElementById('q').addEventListener('input', (e) => {
@@ -111,6 +239,9 @@ document.getElementById('q').addEventListener('input', (e) => {
     t.style.display = t.dataset.word.includes(q) ? '' : 'none';
   });
 });
+
+SB.init();
+renderTiles('english');
 </script>
 </body>
 </html>

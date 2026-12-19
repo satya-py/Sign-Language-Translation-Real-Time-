@@ -53,6 +53,7 @@ sys.path.insert(0, str(ML_DIR))
 import sentence as sentence_builder       # noqa: E402
 from live_demo import Recogniser, SignSpotter   # noqa: E402
 from record import landmarks_to_row      # noqa: E402
+import signfeat                          # noqa: E402  (diagnostics: hands seen?)
 
 REPEAT_WINDOW = 8.0                      # seconds before a sign may repeat in a sentence
 
@@ -114,6 +115,13 @@ class Session:
         self.video_frames = []           # raw JPEG bytes until processing starts
         self.transcript = None           # str once a video transcript is ready
         self.closed = False
+        # Diagnostics for "the app streams but never captions": every one of
+        # these numbers names one specific failure on the server console.
+        self.frames = 0                  # frames decoded and fed to the tracker
+        self.hands_frames = 0            # frames in which MediaPipe saw a hand
+        self.segments = 0                # sign segments the spotter cut
+        self.last_top = None             # most recent classifier guess, with prob
+        self.report_mark = time.time()
 
     def tracker(self):
         """MediaPipe Holistic, created on first frame and reused after that."""
@@ -257,13 +265,49 @@ def receiveImage(sid, *args):
             rgb.flags.writeable = False
             row = landmarks_to_row(session.tracker().process(rgb))
 
+            session.frames += 1
+            if bool(signfeat.hands_present(np.array([row]))[0]):
+                session.hands_frames += 1
+
             segment = session.spotter.update(row, now=time.time())
             if segment is not None:
+                session.segments += 1
                 top = rec.predict(segment, top_k=3)
+                session.last_top = [(l, round(p, 3)) for l, p in top]
                 label = accept(session, top)
                 if label is not None:
+                    print(f"[{sid[:6]}] sign accepted: {label} "
+                          f"(p={top[0][1]:.2f})", flush=True)
                     sio.emit(clientCallBackEvent,
                              {"result": label, "isGloss": True}, room=sid)
+                else:
+                    # The spotter cut a segment but nothing was sent to the app:
+                    # say why, instead of leaving "no prediction" unexplained.
+                    reasons = []
+                    if top[0][0] == "idle":
+                        reasons.append("read as idle")
+                    if top[0][1] < CONFIG["threshold"]:
+                        reasons.append(f"p={top[0][1]:.2f} below "
+                                       f"threshold {CONFIG['threshold']}")
+                    if not reasons:
+                        reasons.append("duplicate/repeat-window filter")
+                    print(f"[{sid[:6]}] segment dropped: top={top[0][0]} "
+                          f"({', '.join(reasons)})", flush=True)
+
+            if session.frames % 25 == 0 or time.time() - session.report_mark > 10:
+                session.report_mark = time.time()
+                hands_share = (session.hands_frames / session.frames
+                               if session.frames else 0.0)
+                top_txt = session.last_top or "-"
+                print(f"[{sid[:6]}] live: {session.frames} frames, "
+                      f"hands in {hands_share:.0%}, state "
+                      f"{session.spotter.state}, segments {session.segments}, "
+                      f"last guess {top_txt}, glosses "
+                      f"{session.glosses}", flush=True)
+                if session.frames >= 25 and hands_share < 0.5:
+                    print(f"[{sid[:6]}] hands are hardly ever visible - sit "
+                          "closer, keep both hands inside the frame, improve "
+                          "the light", flush=True)
 
             # A sign still in the hands when the pause runs out belongs to this
             # sentence; flush it the same way the web app's /ws does.
@@ -277,6 +321,7 @@ def receiveImage(sid, *args):
                     and session.spotter.state == "waiting":
                 text = finish_sentence(session)
                 if text:
+                    print(f"[{sid[:6]}] sentence sent: {text}", flush=True)
                     sio.emit(clientCallBackEvent,
                              {"result": text, "isGloss": False}, room=sid)
     except Exception as error:                      # a bad frame must not kill the session
@@ -300,6 +345,7 @@ def stopRecord(sid, *args):
                 accept(session, rec.predict(leftover, top_k=1))
             text = finish_sentence(session)
             if text:
+                print(f"[{sid[:6]}] sentence sent (stop): {text}", flush=True)
                 sio.emit(clientCallBackEvent,
                          {"result": text, "isGloss": False}, room=sid)
     except Exception as error:

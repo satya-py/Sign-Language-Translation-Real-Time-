@@ -87,6 +87,20 @@ nav a {
 }
 nav a:hover, nav a.active { background: rgba(255, 255, 255, .14); color: #fff; }
 
+/* ------------------------------------------------------------- language bar */
+.appbar-right { display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; }
+.lang-switch {
+  display: flex; gap: 2px; padding: 3px; border-radius: var(--r-md);
+  background: rgba(255, 255, 255, .16);
+}
+.lang-btn {
+  min-height: 34px; padding: 0 12px; border: 0; border-radius: calc(var(--r-md) - 3px);
+  background: transparent; color: #dce1ff; font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: var(--font-display);
+}
+.lang-btn:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+.lang-btn.active { background: #fff; color: var(--primary); }
+
 /* ------------------------------------------------------------------ layout */
 main { max-width: 1240px; margin: 0 auto; padding: var(--gutter); }
 .split { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gutter); align-items: start; }
@@ -171,7 +185,8 @@ input:focus { outline: none; border: 2px solid var(--primary); }
 }
 @media (max-width: 767px) { .sentence { font-size: 20px; line-height: 28px; } }
 .sentence:empty::after {
-  content: "Your sentence will appear here."; color: var(--line-strong); font-weight: 400;
+  content: var(--sentence-placeholder, "Your sentence will appear here.");
+  color: var(--line-strong); font-weight: 400;
 }
 .meta { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md); }
 .chip {

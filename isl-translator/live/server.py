@@ -27,6 +27,7 @@ sys.path.insert(0, str(HERE))
 import groq_sentence
 import sentence as sentence_builder
 import translation
+import tts
 from fingerspell_runtime import ActionFingerSpeller
 from live_demo import Recogniser, SignSpotter
 from record import landmarks_to_row
@@ -131,6 +132,11 @@ def static_file(name: str):
     return FileResponse(path, media_type=types.get(path.suffix, "application/octet-stream"))
 
 
+UI_LANGUAGES = ("english", "hindi", "tamil", "telugu")
+BATCH_ITEM_LIMIT = 300
+BATCH_TEXT_LIMIT = 1000
+
+
 @app.post("/translate")
 async def translate_text(payload: dict):
     """Translate a completed English sentence into the selected display language."""
@@ -140,7 +146,7 @@ async def translate_text(payload: dict):
     if not english_sentence:
         raise HTTPException(status_code=400, detail="Sentence is empty")
 
-    if target_language not in ("english", "hindi", "telugu"):
+    if target_language not in UI_LANGUAGES:
         raise HTTPException(status_code=400, detail="Unsupported language")
 
     try:
@@ -156,6 +162,60 @@ async def translate_text(payload: dict):
     except Exception as exc:
         print(f"[LANGUAGE TRANSLATION ERROR] {exc}", flush=True)
         raise HTTPException(status_code=502, detail="Translation failed")
+
+
+@app.post("/translate-batch")
+async def translate_batch(payload: dict):
+    """Translate many short English texts (gloss words, vocab, phrases) at once."""
+    target_language = str(payload.get("language", "english")).lower().strip()
+    items = payload.get("items")
+
+    if target_language not in UI_LANGUAGES:
+        raise HTTPException(status_code=400, detail="Unsupported language")
+    if not isinstance(items, list) or not items:
+        raise HTTPException(status_code=400, detail="items must be a non-empty list")
+    if len(items) > BATCH_ITEM_LIMIT:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Too many items (max {BATCH_ITEM_LIMIT})"
+        )
+
+    texts = [str(item)[:BATCH_TEXT_LIMIT] for item in items]
+
+    try:
+        translations = await asyncio.to_thread(
+            translation.translate_batch, texts, target_language
+        )
+        return JSONResponse({
+            "language": target_language,
+            "translations": translations
+        })
+    except Exception as exc:
+        print(f"[BATCH TRANSLATION ERROR] {exc}", flush=True)
+        raise HTTPException(status_code=502, detail="Translation failed")
+
+
+TTS_TEXT_LIMIT = 2000
+
+
+@app.post("/tts")
+async def tts_speech(payload: dict):
+    """Speak a text with an Edge neural voice for the selected display language."""
+    text = str(payload.get("text", "")).strip()[:TTS_TEXT_LIMIT]
+    language = str(payload.get("language", "english")).lower().strip()
+
+    if not text:
+        raise HTTPException(status_code=400, detail="text is empty")
+    if language not in UI_LANGUAGES:
+        language = "english"
+
+    try:
+        path = await tts.synthesize(text, language)
+    except Exception as exc:
+        print(f"[TTS ERROR] {exc}", flush=True)
+        raise HTTPException(status_code=502, detail="speech synthesis failed")
+
+    return FileResponse(path, media_type="audio/mpeg")
 
 
 @app.get("/gallery")
@@ -498,6 +558,7 @@ def main():
     print(f"Sign model: {args.model}")
     print(f"Fingerspelling model: {args.letter_model}")
     print(f"Groq enabled: {STATE['use_groq']}")
+    print("Speech: Edge TTS voices for English/Hindi/Tamil/Telugu")
     print("Sentence generation: manual Finish Sentence button")
     print("======================================")
 

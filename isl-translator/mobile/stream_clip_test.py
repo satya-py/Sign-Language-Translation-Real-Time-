@@ -3,36 +3,31 @@
 The phone is the only part of the chain that cannot be tested from this
 machine, so this script plays its role exactly: connect, authenticate, stream
 JPEG frames on receiveImage at the app's ~10 fps, stop, and collect every
-onResponse caption the server sends back. Point it at any reference clip from
-live/static/gallery.json to prove the wire path recognises genuine signing.
+onResponse caption the server sends back. Point it at any reference clip listed
+in live/static/gallery.json (the file must exist on disk) to prove the wire
+path recognises genuine signing.
 
-    python stream_clip_test.py --video ..\live\data\videos\bad\MVI_9354.MOV
-    python stream_clip_test.py --video <clip> --mirror     # the old app bug
+    .venv\\Scripts\\python.exe stream_clip_test.py --video ..\\live\\data\\videos\\bad\\MVI_9354.MOV --expect bad
+    .venv\\Scripts\\python.exe stream_clip_test.py --video <clip> --mirror
 
---mirror reproduces what the previous app build sent (a selfie-flipped frame);
-a healthy clip recognising a sign unmirrored but failing or degrading mirrored
-confirms the fix, and gives you a vocabulary clip to sign at the camera.
+--mirror reproduces what the app used to send (a selfie-flipped frame); a clip
+that recognises unmirrored but fails or degrades mirrored confirms the app fix.
 """
 
 import argparse
-import json
 import sys
 import threading
 import time
 from pathlib import Path
 
 import cv2
-import numpy as np
 import socketio
-
-HERE = Path(__file__).resolve().parent
 
 state = {
     "auth": threading.Event(),
     "glosses": [],
     "sentences": [],
 }
-
 
 sio = socketio.Client()
 
@@ -102,15 +97,15 @@ def main():
 
     print(f"\nglosses: {state['glosses']}")
     print(f"sentences: {state['sentences']}")
+    got_any = bool(state["glosses"] or state["sentences"])
     if args.expect:
         hit = args.expect in state["glosses"] or \
             any(args.expect in s for s in state["sentences"])
-        print(("PASS" if state["glosses"] or state["sentences"] else "FAIL")
-              + (f": expected sign '{args.expect}' "
-                 + ("recognised" if hit else "not among the results"))
-              if (state["glosses"] or state["sentences"]) else "FAIL: nothing came back")
+        print(f"{'PASS' if got_any else 'FAIL'}: captions "
+              f"{'were' if got_any else 'were not'} produced; expected sign "
+              f"'{args.expect}' {'recognised' if hit else 'not among the results'}")
     else:
-        print("PASS: captions came back" if state["glosses"] or state["sentences"]
+        print("PASS: captions came back" if got_any
               else "FAIL: nothing came back")
 
 

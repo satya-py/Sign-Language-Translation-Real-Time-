@@ -132,3 +132,28 @@ PATIENT BED WEAK          -> The patient was in bed and weak.
   nearest sign (HOT = fever, BAD = not feeling well). This is stated on screen.
 * This is an assistive demo, not a medical device. It must not be used for real
   clinical decisions without a human interpreter.
+
+## Display languages (English, Hindi, Tamil, Telugu)
+
+The button group in the top bar of every page switches the whole interface and the
+translated output between English, Hindi, Tamil and Telugu. The choice is stored in the
+browser (localStorage) and survives reloads; speech synthesis also switches voice language.
+
+- UI strings live in `static/i18n.js` (`SB.t("key")`), pages mark translatable nodes with
+  `data-i18n`, `data-i18n-placeholder` and `data-i18n-aria`.
+- `POST /translate` translates one finished sentence (used for the final sentence box).
+- `POST /translate-batch` translates many short texts in one Groq call (gloss chips, the
+  vocab list, learn-page tile labels and example sentences), cached in memory per language.
+- The Groq key in `.env` (`GROQ_API_KEY`) is required for translation; without it the site
+  stays in English instead of failing.
+
+## Speech (Edge TTS)
+
+"Speak aloud" (and the automatic reading of a finished sentence) plays Microsoft Edge
+neural voices through `edge-tts` instead of the browser's built-in voices, so Hindi, Tamil
+and Telugu sound natural. The server exposes `POST /tts` with `{text, language}` and
+returns an mp3; clips are cached under `live/cache/tts/`, so each sentence is synthesized
+once. Default voices: en-IN-Neerja, hi-IN-Swara, ta-IN-Pallavi, te-IN-Shruti (female).
+Set `EDGE_TTS_VOICE_GENDER=male` to use Prabhat/Madhur/Valluvar/Mohan, or pin a specific
+voice with `EDGE_TTS_VOICE_HINDI=hi-IN-MadhurNeural` style variables. If Edge TTS cannot
+be reached, the page falls back to the browser's speechSynthesis voice for that language.
