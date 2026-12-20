@@ -66,6 +66,26 @@ def new_holistic():
     )
 
 
+def offline_sentence(words):
+    """Build a basic English sentence without making an API request."""
+    words = [str(w) for w in words if w and str(w).lower() != "idle"]
+    if not words:
+        return ""
+
+    def is_name(word):
+        return word.startswith("{") and word.endswith("}") and len(word) > 2
+
+    plain = [w for w in words if not is_name(w)]
+    names = [w[1:-1].title() for w in words if is_name(w)]
+    text = sentence_builder.build(plain, use_llm=False)[0] if plain else ""
+
+    for name in names:
+        who = "My friend's name is" if any(w.lower() == "friend" for w in plain) else "My name is"
+        text = f"{text} {who} {name}.".strip()
+
+    return text
+
+
 def make_sentence(words):
     """Groq first; existing offline sentence rules if Groq fails."""
     words = [str(w) for w in words if w and str(w).lower() != "idle"]
@@ -80,19 +100,28 @@ def make_sentence(words):
         except groq_sentence.GroqError as exc:
             print(f"[GROQ FAILED] {exc}", flush=True)
 
-    # Existing offline rules don't understand curly-braced names.
-    def is_name(word):
-        return word.startswith("{") and word.endswith("}") and len(word) > 2
+    return offline_sentence(words), "rules"
 
-    plain = [w for w in words if not is_name(w)]
-    names = [w[1:-1].title() for w in words if is_name(w)]
-    text = sentence_builder.build(plain, use_llm=False)[0] if plain else ""
 
-    for name in names:
-        who = "My friend's name is" if any(w.lower() == "friend" for w in plain) else "My name is"
-        text = f"{text} {who} {name}.".strip()
+def make_sentence_for_language(words, target_language):
+    """Construct English and its selected-language version in one Groq call."""
+    words = [str(w) for w in words if w and str(w).lower() != "idle"]
+    if not words:
+        return "", "", "none"
 
-    return text, "rules"
+    print(f"[SENTENCE INPUT] {words}", flush=True)
+    if STATE["use_groq"]:
+        try:
+            result = groq_sentence.sentence_and_translation_from_words(
+                words, target_language
+            )
+            return result["english"], result["translated"], "groq"
+        except groq_sentence.GroqError as exc:
+            print(f"[GROQ FAILED] {exc}", flush=True)
+
+    # Graceful offline fallback: keep the English sentence visible.
+    english = offline_sentence(words)
+    return english, english, "rules"
 
 
 def close_spelling_word(spelling, glosses):
@@ -277,13 +306,16 @@ async def ws_endpoint(ws: WebSocket):
     mode = "signs"
     glosses = []
     spelling = []
-    sentence_text = ""
+    sentence_text = ""  # English sentence
+    display_sentence_text = ""  # Sentence in the language selected at Finish
+    sentence_language = "english"
     sentence_source = ""
     last_pred = None
 
     translation_task = None
     generation_id = 0
     pending_finish = False
+    pending_finish_language = "english"
     speech_version = 0
     sent_speech_version = 0
 
@@ -291,21 +323,30 @@ async def ws_endpoint(ws: WebSocket):
     fps_count = 0
     fps = 0.0
 
-    async def translate_in_background(words, task_id):
-        nonlocal sentence_text, sentence_source, speech_version
+    async def translate_in_background(words, task_id, target_language):
+        nonlocal sentence_text, display_sentence_text, sentence_language
+        nonlocal sentence_source, speech_version
         try:
-            result, source = await asyncio.to_thread(make_sentence, words)
+            english, translated, source = await asyncio.to_thread(
+                make_sentence_for_language, words, target_language
+            )
             if task_id == generation_id:
-                sentence_text = result
+                sentence_text = english
+                display_sentence_text = translated
+                sentence_language = target_language
                 sentence_source = source
                 speech_version += 1
-            print(f"[TRANSLATION] {result} [{source}]", flush=True)
+            print(
+                f"[TRANSLATION] {english} | {target_language}: {translated} [{source}]",
+                flush=True
+            )
         except Exception as exc:
             print(f"[TRANSLATION ERROR] {exc}", flush=True)
 
-    def start_translation():
-        nonlocal translation_task, sentence_text, sentence_source
-        nonlocal generation_id, pending_finish
+    def start_translation(target_language="english"):
+        nonlocal translation_task, sentence_text, display_sentence_text
+        nonlocal sentence_language, sentence_source
+        nonlocal generation_id, pending_finish, pending_finish_language
 
         close_spelling_word(spelling, glosses)
 
@@ -315,18 +356,21 @@ async def ws_endpoint(ws: WebSocket):
 
         if translation_task is not None and not translation_task.done():
             pending_finish = True
+            pending_finish_language = target_language
             return
 
         words = list(glosses)
         glosses.clear()
         sentence_text = ""
+        display_sentence_text = ""
+        sentence_language = target_language
         sentence_source = ""
         generation_id += 1
         task_id = generation_id
         pending_finish = False
 
         translation_task = asyncio.create_task(
-            translate_in_background(words, task_id)
+            translate_in_background(words, task_id, target_language)
         )
         print(f"[TRANSLATION STARTED] {words}", flush=True)
 
@@ -344,6 +388,8 @@ async def ws_endpoint(ws: WebSocket):
                 glosses.clear()
                 spelling.clear()
                 sentence_text = ""
+                display_sentence_text = ""
+                sentence_language = "english"
                 sentence_source = ""
                 last_pred = None
                 pending_finish = False
@@ -374,7 +420,10 @@ async def ws_endpoint(ws: WebSocket):
                     print(f"[MODE] {mode}", flush=True)
 
             elif cmd == "finish":
-                start_translation()
+                requested_language = str(msg.get("language", "english")).lower().strip()
+                if requested_language not in UI_LANGUAGES:
+                    requested_language = "english"
+                start_translation(requested_language)
 
             elif msg.get("frame"):
                 try:
@@ -430,7 +479,9 @@ async def ws_endpoint(ws: WebSocket):
             if pending_finish and (
                 translation_task is None or translation_task.done()
             ):
-                start_translation()
+                next_language = pending_finish_language
+                pending_finish = False
+                start_translation(next_language)
 
             current_speech_version = speech_version
             spoke = current_speech_version > sent_speech_version
@@ -440,6 +491,8 @@ async def ws_endpoint(ws: WebSocket):
                 "glosses": glosses,
                 "spelling": "".join(spelling),
                 "sentence": sentence_text,
+                "display_sentence": display_sentence_text,
+                "language": sentence_language,
                 "source": sentence_source,
                 "state": spotter.state if mode == "signs" else "fingerspelling",
                 "last": last_pred,

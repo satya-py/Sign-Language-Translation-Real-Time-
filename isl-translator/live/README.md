@@ -1,159 +1,174 @@
-# ISL Live Translator — doctor/patient demo
+# SignBridge AI — Live ISL Translator (Phase 2)
 
-37 health-related signs, recognised live from a webcam and turned into English sentences.
-
-Real-time Indian Sign Language → English for a hospital conversation.
-Camera → MediaPipe keypoints → sign segmentation → classifier → English sentence → speech.
+Real-time Indian Sign Language recognition from a webcam, English sentence
+reconstruction via Groq, a four-language interface (English / हिन्दी / தமிழ் /
+తెలుగు) with translated sentences, and Edge neural-text-to-speech voices for
+every language. Built for a bedside doctor–patient conversation demo.
 
 ```
-webcam ──► MediaPipe Holistic ──► SignSpotter ──► SignNet ──► sentence.py ──► text + speech
+webcam ──► MediaPipe Holistic ──► SignSpotter ──► SignNet ──► Groq sentence
            (pose + 2 hands)       (cuts each     (classifier   (ISL order →
                                    sign out)      + "idle")     English)
+                 │                                                │
+                 └── fingerspelling mode: action.h5 (A–Z, 0–9)   │
+                                                                  ▼
+                     language switch: UI + sentence translation (Groq)
+                                                                  │
+                     Edge TTS voices: en/hi/ta/te ─────────────────┘
 ```
 
-## Run the demo
+## One-command setup and run
 
-```bash
-# web app (recommended for the presentation)
-python server.py                       # then open http://127.0.0.1:8000
-                                       #  /       camera + translation + doctor reply
-                                       #  /learn  every sign as a video to copy
+From this folder (`isl-translator/live`), on a clean Windows machine with
+Python 3.11+ and the model files present (see “Repository layout”):
 
-# desktop window
-python live_demo.py
-
-# on a recorded clip (safe fallback demo)
-python live_demo.py --video demo/i_sick_today.mp4
+```powershell
+.\start.ps1            # creates .venv, installs requirements.txt, starts the server
+.\start.bat            # same thing, double-clickable
+.\start.ps1 -RunTests  # runs the offline test suite with coverage first
+.\start.ps1 -Port 8000 # choose the port (default 8000)
 ```
 
-Use the venv: `D:\new Sign language\INCLUDE\venv\Scripts\python.exe`.
+`start.ps1` opens the browser at `http://127.0.0.1:<port>` and starts uvicorn
+with the demo settings (`--threshold 0.50 --pause 1.8`). First run downloads
+about 2 GB of ML wheels; afterwards startup takes about a minute of model
+warm-up. Model files it verifies before starting: `models/signs.pt` (here) and
+`../fingerspell/action.h5`.
 
-## Measured performance
+Manual equivalent, for example inside the team venv (`D:\sbvenv`):
 
-| What | Result |
-|---|---|
-| Sign accuracy through the **live** pipeline | **95.4%** (1185 clips, 86 signs + idle) |
-| The signer's own webcam takes, end to end | **96% right, 1% wrong, 3% missed** (272 takes) |
-| Movement *between* signs reported as a word | **14%** (550 windows; it was 56% before the idle set was enlarged) |
-
-Enlarging the idle set further (`--idle-still 30 --idle-move 120`) trades the other
-way: 93% of takes recognised and 11% of between-sign movement let through. The
-shipped setting prefers catching the sign, because a signer repeating a sign that
-was missed reads worse on stage than a stray word that can be cleared.
-| Processing speed | 22 fps desktop, 20 fps through the web app |
-| Delay from end of sign to word on screen | **~0.31 s** |
-| Classifier size / training time | 0.80M parameters / 45 s on an RTX 3050 |
-
-Re-measure any time: `python eval_live.py --model models/signs.pt`
-
-## Why this works where the INCLUDE pretrained model failed
-
-| Problem in the old model | Fix here |
-|---|---|
-| Raw 1920×1080 pixel coordinates → a webcam looks completely different | Body-relative features: origin between the shoulders, scale = shoulder width (`signfeat.py`) |
-| No "not signing" class → it named a sign constantly | `idle` class, mined from still moments **and** from hand-transition moments |
-| Fixed rolling window cut signs in half | `SignSpotter` starts on movement and ends on stillness |
-| Almost no augmentation | Rotation ±15°, scale, shift, speed 0.75–1.35×, mirror, dropped landmarks, jitter |
-| Trained on whole clips, used on segments | Training clips are cropped to the moving part, the same cut the live app makes |
-
-## Files
-
-| File | What it does |
-|---|---|
-| `signfeat.py` | Keypoints → body-relative features. Used by training **and** the live app. |
-| `fetch_reference.py` | Builds the word index from INCLUDE on Zenodo (HTTP range, no full download). |
-| `fetch_videos.py` | Downloads only the videos for the chosen words. |
-| `extract_keypoints.py` | Videos → keypoint files (MediaPipe Holistic). |
-| `train.py` | Trains `SignNet`; mines the idle class; reports per-class accuracy. |
-| `eval_live.py` | Honest test: replays clips through the **live** pipeline. |
-| `live_demo.py` | Desktop demo (webcam or video file). |
-| `server.py` | Web app: browser camera → FastAPI → sentence + speech. |
-| `sentence.py` | Glosses → English, medical templates, optional LLM. |
-| `record.py` / `learn_record.py` | Record your own signs (with a reference video to copy). |
-| `make_demo_video.py` | Joins single-sign clips into sentence videos for testing and backup demos. |
-| `make_gallery.py` | Prepares the "learn the signs" page (one reference clip + poster per sign). |
-
-### Where the reference clips come from
-
-INCLUDE covers 225 words, and only 64 of the 164 words the sentence engine handles.
-Nothing open covers PAIN, HEAD, WATER, WHERE or the rest of the hospital vocabulary —
-CISLR has them but is gated and not redistributable — so those signs get their
-reference from the person teaching them: the Teach page records the first take with
-`MediaRecorder` and `POST /api/teach/video` keeps it under
-`live/data/reference_self/<word>/`. Whoever records the next takes copies that clip,
-which is the point: the reference then matches exactly what the model learned. A bad
-take is replaced with `DELETE /api/teach/video/<word>`.
-
-Fuzzy matching against the INCLUDE word list is deliberately *not* used — it offers
-"paint" for PAIN and "waiter" for WATER, and a wrong reference is worse than none.
-| `conversation_demo.py` | Builds and tests a whole scripted doctor-patient conversation. |
-
-## Add more signs
-
-```bash
-python fetch_reference.py --index --categories Home,Society     # extend the word index
-python fetch_reference.py --list                                # see available words
-python fetch_reference.py --words pain,head --per-word 3         # download clips for words
-python make_gallery.py                                          # rebuild the library page
-python fetch_videos.py --words medicine,patient,bed             # download them
-python extract_keypoints.py                                     # keypoints
-python train.py --epochs 80                                     # retrain (about 1 min)
-python eval_live.py                                             # check accuracy
+```powershell
+D:\sbvenv\Scripts\Activate.ps1
+python server.py --host 127.0.0.1 --port 8000 --threshold 0.50 --pause 1.8
 ```
 
-Words that exist in INCLUDE are listed by `--list`. Words INCLUDE does **not** have
-(water, help, pain, fever, yes, no, sorry, please) must be recorded with `record.py`.
+Pages: `/` translator (camera, glosses, final sentence, doctor reply) and
+`/learn` every known sign as a reference clip.
 
-## Sentence building
+## Environment variables
 
-Works with no API key (templates). For better sentences, set a key before starting:
+Create `.env` here (a template is in `.env.example`; `start.ps1` copies it
+automatically on first run):
 
-```bash
-setx GROQ_API_KEY "gsk_..."        # free tier, fast
-setx ANTHROPIC_API_KEY "sk-ant-..."
+| Variable | Required | Purpose |
+|---|---|---|
+| `GROQ_API_KEY` | for translations | Sentence reconstruction and Hindi/Tamil/Telugu translations. Without it the app still runs: English only, sentences from the offline rules engine. |
+| `GROQ_MODEL` | no | Groq model override (default `openai/gpt-oss-120b`). |
+| `EDGE_TTS_VOICE_GENDER` | no | `male` switches all speech voices to Prabhat/Madhur/Valluvar/Mohan. |
+| `EDGE_TTS_VOICE_<LANGUAGE>` | no | Pin one voice, e.g. `EDGE_TTS_VOICE_TAMIL=ta-IN-ValluvarNeural`. |
+
+## Tests (one command, offline)
+
+```powershell
+python -m pytest          # from isl-translator/live
 ```
 
-Examples produced without any key:
+The suite needs no camera, no API key and no internet: Groq calls are
+monkeypatched, Edge TTS synthesis is faked with files, and camera frames are
+blank. `pytest.ini` enforces the Phase-2 gate: coverage of
+`server.py`, `translation.py`, `tts.py`, `groq_sentence.py` and `sentence.py`
+must stay at or above 60% (measured on the delivery machine: **70.6%**,
+69 tests passing, 1 browser E2E test skipped by default).
+
+What is covered:
+
+- `tests/test_translation.py` — language validation, English pass-through,
+  per-language Groq prompting, sentence/batch caches, strict-JSON answer
+  parsing, and the “a failed batch keeps English, no fan-out” degradation.
+- `tests/test_tts.py` — voice selection incl. env overrides, mp3 caching
+  (Edge hit exactly once), temp-file cleanup, failure reporting.
+- `tests/test_groq_rules.py` — name/order rule checks, retry-once logic,
+  HTTP/network/empty-answer error paths — all offline.
+- `tests/test_sentence_rules.py` — 35 exact-sentence expectations plus
+  “no sign is ever dropped” checks over the tricky sequences.
+- `tests/test_server_api.py` — every Phase-2 endpoint (`/translate`,
+  `/translate-batch`, `/tts`), validation branches, 502 behaviour, and the
+  sentence helpers (`make_sentence`, fingerspelled-name handling).
+- `tests/test_frontend_assets.py` — the i18n dictionary and both pages stay in
+  sync: every referenced key exists with all four languages, the switcher and
+  TTS wiring are present, and the deliberate “glosses/vocab stay English”
+  contract is asserted.
+- `tests/test_integration_flow.py` (marked `integration`) — the main user flow
+  twice: a full websocket session (connect, switch mode, stream blank frames,
+  malformed payload resilience, finish, clear) and the uploaded-clip flow
+  (`POST /video` → glosses/sentence/segments JSON).
+- `tests/test_e2e_browser.py` — optional Playwright walk of the real UI
+  (language switch to Hindi, translated labels, doctor-reply panel, learn
+  page). Enable against a running server:
+
+  ```powershell
+  $env:E2E_BASE_URL = "http://127.0.0.1:8000"
+  python -m pytest tests/test_e2e_browser.py -q     # needs `pip install playwright` + `playwright install chromium`
+  ```
+
+## Performance evidence (latency budget: 300 ms)
+
+One command boots a real server on port 8010 and measures every interaction
+the browser performs:
+
+```powershell
+python perf_check.py          # offline-safe: page, statics, translate, batch, cached TTS, websocket frames
+python perf_check.py --full   # also times the first network translation (informational)
+```
+
+`perf_report.json` is rewritten on every run. Latest run (delivery machine,
+20 samples each):
+
+| Check | median | p95 | max | budget | result |
+|---|---|---|---|---|---|
+| GET / (translator page) | 1.1 ms | 2.0 ms | 2.1 ms | 300 ms | PASS |
+| GET /static/i18n.js | 1.1 ms | 1.5 ms | 1.9 ms | 300 ms | PASS |
+| POST /translate (english) | 0.7 ms | 0.9 ms | 1.7 ms | 300 ms | PASS |
+| POST /translate-batch (8 items) | 0.6 ms | 0.8 ms | 1.4 ms | 300 ms | PASS |
+| POST /tts (cached mp3) | 1.1 ms | 1.4 ms | 19.5 ms | 300 ms | PASS |
+| WebSocket frame round trip | 15.2 ms | 19.0 ms | 109.6 ms | 300 ms | PASS |
+
+The websocket row is the camera→state loop every live frame takes (MediaPipe
+keypoints + spotter + response JSON). Recognition quality measured earlier on
+the same pipeline: 95.4% sign accuracy over 1185 clips, ~0.31 s from the end
+of a sign to the word on screen, 20 fps through the web app.
+
+## Display languages and speech
+
+The button group in the top bar switches the interface between English,
+Hindi, Tamil and Telugu; the choice is stored in `localStorage`. The finished
+sentence is translated once (when **Finish sentence** is pressed) through
+`POST /translate`; live gloss chips and the vocab list intentionally stay in
+English so a signing session never fires background Groq requests. The learn
+page translates its example-sentence table with a single
+`POST /translate-batch` call per language (both endpoints cache results in
+memory). Speech uses Edge neural voices through `POST /tts` (clips cached
+under `cache/tts/`) and falls back to the browser voice if Edge is
+unreachable.
+
+## Repository layout and delivery
 
 ```
-I SICK TODAY              -> I am sick today.
-I HOT                     -> I have a fever.
-MEDICINE MORNING NIGHT    -> Take the medicine in the morning and at night.
-MOTHER HOSPITAL YESTERDAY -> My mother was at the hospital yesterday.
-PATIENT BED WEAK          -> The patient was in bed and weak.
+live/
+  server.py          FastAPI app: pages, /ws recognition loop, /video, translation + TTS endpoints
+  translation.py     Groq translation (sentence + batch) with caching
+  tts.py             Edge TTS voices and mp3 cache
+  groq_sentence.py   signs -> English sentence with rule checks and one retry
+  sentence.py        offline rules engine (no network)
+  live_demo.py       Recogniser + SignSpotter used by the server
+  static/            app.html, learn.html, i18n.js (4-language dictionary), style.css
+  tests/             pytest suite incl. integration flow and optional browser E2E
+  perf_check.py      latency benchmark, writes perf_report.json
+  start.ps1/.bat     one-command setup + launch
+  requirements.txt   pinned dependencies for a clean machine
 ```
 
-## Honest limits
+Architecture diagram (one page): see `ARCHITECTURE.md`.
 
-* Only the trained signs are recognised; anything else is ignored or guessed.
-* Training data is INCLUDE (studio video, deaf signers). A very different camera angle,
-  bad lighting or a very fast signer will lower accuracy.
-* ISL has no single sign for *fever*, *pain*, *yes*, *no*, so those are read from the
-  nearest sign (HOT = fever, BAD = not feeling well). This is stated on screen.
-* This is an assistive demo, not a medical device. It must not be used for real
-  clinical decisions without a human interpreter.
+Hackathon delivery: commit this folder’s changes as you go (at least one
+commit per member before each Mentor Connect) and tag the final state:
 
-## Display languages (English, Hindi, Tamil, Telugu)
+```powershell
+git add isl-translator/live
+git commit -m "Phase 2: multilingual UI, Edge TTS, tests with coverage, perf evidence, one-command setup"
+git tag phase2-final
+git push origin main --tags
+```
 
-The button group in the top bar of every page switches the whole interface and the
-translated output between English, Hindi, Tamil and Telugu. The choice is stored in the
-browser (localStorage) and survives reloads; speech synthesis also switches voice language.
-
-- UI strings live in `static/i18n.js` (`SB.t("key")`), pages mark translatable nodes with
-  `data-i18n`, `data-i18n-placeholder` and `data-i18n-aria`.
-- `POST /translate` translates one finished sentence (used for the final sentence box).
-- `POST /translate-batch` translates many short texts in one Groq call (gloss chips, the
-  vocab list, learn-page tile labels and example sentences), cached in memory per language.
-- The Groq key in `.env` (`GROQ_API_KEY`) is required for translation; without it the site
-  stays in English instead of failing.
-
-## Speech (Edge TTS)
-
-"Speak aloud" (and the automatic reading of a finished sentence) plays Microsoft Edge
-neural voices through `edge-tts` instead of the browser's built-in voices, so Hindi, Tamil
-and Telugu sound natural. The server exposes `POST /tts` with `{text, language}` and
-returns an mp3; clips are cached under `live/cache/tts/`, so each sentence is synthesized
-once. Default voices: en-IN-Neerja, hi-IN-Swara, ta-IN-Pallavi, te-IN-Shruti (female).
-Set `EDGE_TTS_VOICE_GENDER=male` to use Prabhat/Madhur/Valluvar/Mohan, or pin a specific
-voice with `EDGE_TTS_VOICE_HINDI=hi-IN-MadhurNeural` style variables. If Edge TTS cannot
-be reached, the page falls back to the browser's speechSynthesis voice for that language.
+Assistive demo, not a medical device — verify translated meaning with the
+signer.

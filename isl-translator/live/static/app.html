@@ -203,38 +203,8 @@ function renderGlosses(list, force) {
 }
 
 function requestGlossTranslations() {
-  if (currentLanguage === "english" || glossBatchInFlight) return;
-
-  const pending = [];
-  shownGlosses.forEach(token => {
-    const english = String(token).replace(/_/g, " ");
-    if (!glossTranslations[english] && !pending.includes(english)) {
-      pending.push(english);
-    }
-  });
-  if (!pending.length) return;
-
-  glossBatchInFlight = true;
-  fetch("/translate-batch", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ items: pending, language: currentLanguage })
-  })
-    .then(response => {
-      if (!response.ok) throw new Error("batch translation failed");
-      return response.json();
-    })
-    .then(data => {
-      pending.forEach((word, index) => {
-        const value = data.translations && data.translations[index];
-        if (value) glossTranslations[word] = value;
-      });
-    })
-    .catch(error => console.error("Gloss translation error:", error))
-    .finally(() => {
-      glossBatchInFlight = false;
-      renderGlosses(shownGlosses, true);
-    });
+  // Live glosses are intentionally kept in English.
+  // Do not call /translate-batch for every newly recognized sign.
 }
 
 function renderVocab() {
@@ -248,35 +218,9 @@ function renderVocab() {
 }
 
 function translateVocab() {
-  if (currentLanguage === "english" || !vocabWords.length) {
-    renderVocab();
-    return;
-  }
-  if (vocabByLanguage[currentLanguage]) {
-    renderVocab();
-    return;
-  }
-
-  const items = vocabWords.map(w => w.replace(/_/g, " "));
-  fetch("/translate-batch", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ items, language: currentLanguage })
-  })
-    .then(response => {
-      if (!response.ok) throw new Error("vocab translation failed");
-      return response.json();
-    })
-    .then(data => {
-      vocabByLanguage[currentLanguage] = data.translations.map(
-        (value, index) => value || items[index]
-      );
-      renderVocab();
-    })
-    .catch(error => {
-      console.error("Vocab translation error:", error);
-      renderVocab();
-    });
+  // Vocabulary is shown in English to avoid background Groq batch requests.
+  // Sentence translation happens once, when Finish Sentence is pressed.
+  renderVocab();
 }
 
 async function translateForDisplay(language) {
@@ -499,14 +443,23 @@ function connect() {
     if (data.spelling !== undefined) $("spelling").textContent = data.spelling || "—";
 
     if (data.sentence !== undefined && data.sentence !== null &&
-        data.sentence !== latestEnglishSentence) {
+        (data.sentence !== latestEnglishSentence || data.spoke)) {
       latestEnglishSentence = data.sentence;
 
       if (!latestEnglishSentence) {
         latestSentence = "";
         sentenceBox.textContent = "";
         translationRequestId++;
+      } else if (data.display_sentence &&
+                 data.language === currentLanguage) {
+        // The selected-language translation arrived with the English sentence
+        // from the same Groq request; do not call /translate again.
+        translationRequestId++;
+        latestSentence = data.display_sentence;
+        sentenceBox.textContent = latestSentence;
+        $("translationStatus").textContent = SB.t("status.translationDone");
       } else {
+        // Only needed if the user changed language while generation was running.
         await translateForDisplay(currentLanguage);
       }
     }
@@ -647,7 +600,7 @@ function stopCamera() {
 }
 
 $("finish").onclick = () => {
-  if (!sendCommand({cmd:"finish"})) return;
+  if (!sendCommand({cmd:"finish", language:currentLanguage})) return;
   $("translationStatus").textContent = SB.t("status.sendingGroq");
 };
 

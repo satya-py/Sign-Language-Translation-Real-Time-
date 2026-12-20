@@ -1,0 +1,60 @@
+{
+  "budget_ms": 300.0,
+  "generated_at": "2026-12-20 12:41:50",
+  "checks": [
+    {
+      "name": "GET / (translator page)",
+      "samples": 20,
+      "median_ms": 1.2,
+      "p95_ms": 1.9,
+      "max_ms": 2.4,
+      "budget_ms": 300.0,
+      "pass": true
+    },
+    {
+      "name": "GET /static/i18n.js",
+      "samples": 20,
+      "median_ms": 1.1,
+      "p95_ms": 1.4,
+      "max_ms": 1.5,
+      "budget_ms": 300.0,
+      "pass": true
+    },
+    {
+      "name": "POST /translate (english, no network)",
+      "samples": 20,
+      "median_ms": 0.7,
+      "p95_ms": 1.0,
+      "max_ms": 1.9,
+      "budget_ms": 300.0,
+      "pass": true
+    },
+    {
+      "name": "POST /translate-batch (8 items, cached)",
+      "samples": 20,
+      "median_ms": 0.7,
+      "p95_ms": 1.1,
+      "max_ms": 1.5,
+      "budget_ms": 300.0,
+      "pass": true
+    },
+    {
+      "name": "POST /tts (cached mp3)",
+      "samples": 20,
+      "median_ms": 1.2,
+      "p95_ms": 2.5,
+      "max_ms": 3.4,
+      "budget_ms": 300.0,
+      "pass": true
+    },
+    {
+      "name": "WebSocket frame round trip (camera -> state JSON)",
+      "samples": 20,
+      "median_ms": 17.4,
+      "p95_ms": 32.8,
+      "max_ms": 88.6,
+      "budget_ms": 300.0,
+      "pass": true
+    }
+  ]
+}

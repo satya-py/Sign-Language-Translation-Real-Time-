@@ -183,7 +183,7 @@ def _ask(messages, model, key, timeout):
         # Reasoning models spend tokens thinking before they answer, so the limit must leave
         # room for that. "low" keeps it quick; this task does not need long reasoning.
         payload["reasoning_effort"] = "low"
-        payload["max_completion_tokens"] = 600
+        payload["max_completion_tokens"] = 900
     else:
         payload["max_completion_tokens"] = 150
     request = urllib.request.Request(
@@ -277,6 +277,60 @@ def sentence_from_words(words, timeout=12):
         raise GroqError(f"answer rejected twice ({problem[1]}): {text!r}")
     print(f"  WARNING: {problem[1]}; using the answer anyway: {text!r}", flush=True)
     return text
+
+
+def sentence_and_translation_from_words(words, target_language, timeout=20):
+    """Build English and the requested translation in one Groq request."""
+    languages = {
+        "english": "English",
+        "hindi": "Hindi",
+        "tamil": "Tamil",
+        "telugu": "Telugu",
+    }
+    language = str(target_language or "english").lower().strip()
+    if language not in languages:
+        raise GroqError(f"unsupported target language: {language}")
+
+    key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not key:
+        raise GroqError("GROQ_API_KEY is not set")
+
+    model = os.environ.get("GROQ_MODEL", DEFAULT_MODEL)
+    signs = " | ".join(str(w).upper() for w in words)
+    target = languages[language]
+    system = SYSTEM + f"""
+
+ADDITIONAL OUTPUT FORMAT:
+Convert the signs into English using ALL rules above. Then translate that
+English sentence into natural {target}. Keep personal names, digits and
+meaning unchanged. Use native {target} script when applicable.
+
+Return ONLY a valid JSON object with exactly these two string fields:
+{{"english": "English sentence", "translated": "Translated sentence"}}
+Do not include markdown fences or any text outside the JSON.
+"""
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": f"SIGNS: {signs}"},
+    ]
+    print(f"  groq model: {model} (sentence + {target})", flush=True)
+    raw = _ask(messages, model, key, timeout)
+
+    try:
+        data = json.loads(raw)
+        english = str(data.get("english", "")).strip()
+        translated = str(data.get("translated", "")).strip()
+    except (json.JSONDecodeError, AttributeError, TypeError) as error:
+        raise GroqError(f"Groq returned invalid sentence/translation JSON: {error}") from error
+
+    if not english or not translated:
+        raise GroqError("Groq returned an empty English sentence or translation")
+
+    problem = check(words, english)
+    if problem and problem[0] == "hard":
+        raise GroqError(f"English sentence failed validation: {problem[1]}")
+
+    return {"english": english, "translated": translated, "language": language}
 
 
 if __name__ == "__main__":

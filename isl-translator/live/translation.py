@@ -196,20 +196,22 @@ Rules:
         )
         values = _parse_translation_list(raw, len(missing))
     except (RuntimeError, ValueError) as error:
-        print(f"[BATCH TRANSLATION FALLBACK] {error}", flush=True)
-        values = None
+        # Do not fan one failed batch request out into N individual Groq calls.
+        # Return the English source text for failed items; the UI remains usable
+        # and the next explicit user action can retry if appropriate.
+        print(f"[BATCH TRANSLATION FALLBACK] {error}; keeping source text", flush=True)
         for text in missing:
-            try:
-                values_single = translate_sentence(text, language)
-                _CACHE[language][text] = values_single
-            except RuntimeError:
-                values_single = text
-            results[pending[text]] = values_single
+            results[pending[text]] = text
         return results
 
     for text, value in zip(missing, values):
         if value:
             _CACHE[language][text] = value
         results[pending[text]] = value or text
+
+    # Backfill duplicates and any slot the fallback loop could not fill.
+    for index, text in enumerate(texts):
+        if results[index] is None and text:
+            results[index] = _CACHE[language].get(text) or text
 
     return results
