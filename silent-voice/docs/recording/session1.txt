@@ -1,0 +1,250 @@
+s1_001	What were you saying before?
+s1_002	Oh, that makes sense now.
+s1_003	I'm a little tired but happy.
+s1_004	Please remember what I said. The medicine is on the table.
+s1_005	I left my coat in the car.
+s1_006	Keep the change.
+s1_007	There's a charge I don't recognize.
+s1_008	I haven't taken a day off in months.
+s1_009	No onions for me please.
+s1_010	Please remember what I said. The child has a stomach ache.
+s1_011	My hands feel cold.
+s1_012	I'm starving, what's for lunch?
+s1_013	It works much better now.
+s1_014	Let's book it before prices go up.
+s1_015	Please remember what I said. I feel sick today.
+s1_016	I forgot my charger at home.
+s1_017	Yesterday I heard this: The baby is sleeping.
+s1_018	Yesterday I heard this: The meeting is on Monday.
+s1_019	Yesterday I heard this: Young!
+s1_020	Yesterday I heard this: The tea is too hot.
+s1_021	Do you have any snacks?
+s1_022	It's been windy here all day.
+s1_023	I think the weather is getting colder.
+s1_024	I'll send you a message later.
+s1_025	Yesterday I heard this: The blind man needs directions.
+s1_026	I haven't seen them in five years.
+s1_027	Yesterday I heard this: I have a fever today.
+s1_028	It started to snow a little.
+s1_029	I'll bring the board game.
+s1_030	Please remember what I said. I have a fever today.
+s1_031	I should probably go to bed soon.
+s1_032	I'll pay this time.
+s1_033	Thanks for being so patient with me.
+s1_034	My thumb hurts from typing all day.
+s1_035	We're going to get dinner together.
+s1_036	I have a cat named Pepper.
+s1_037	It's every Saturday at nine.
+s1_038	I always order the salmon.
+s1_039	We can decide after dinner.
+s1_040	Don't forget to feed the fish before you leave.
+s1_041	I think it's going pretty well.
+s1_042	I got a really bad sunburn.
+s1_043	Yesterday I heard this: Are you working today?
+s1_044	That sounds really busy.
+s1_045	I visit them during the holidays.
+s1_046	Yesterday I heard this: The boy called his father.
+s1_047	Yesterday I heard this: I have a runny nose.
+s1_048	We spent most of the night trying to make it faster.
+s1_049	Most things turn out fine.
+s1_050	Young!
+s1_051	He practices every night at ten.
+s1_052	Please remember what I said. I need to see a doctor.
+s1_053	I like solving problems for people.
+s1_054	My phone battery is dead.
+s1_055	I'm so proud of you.
+s1_056	My mother called me today.
+s1_057	Yesterday I heard this: Good morning!
+s1_058	I broke my arm the first year.
+s1_059	Yesterday I heard this: My friend will call you.
+s1_060	The blind man needs directions.
+s1_061	Please remember what I said. She feels healthy again.
+s1_062	The meeting starts at three.
+s1_063	Rent is getting really expensive.
+s1_064	Yesterday I heard this: Good night!
+s1_065	One teacher changed my life.
+s1_066	Our dog is named Max.
+s1_067	Another team made a music app.
+s1_068	Everyone says that about their photo.
+s1_069	The parking lot was full.
+s1_070	Hello, how are you today?
+s1_071	My car is parked outside.
+s1_072	Yesterday I heard this: The man is speaking to the doctor.
+s1_073	Please remember what I said. She is at the hospital.
+s1_074	I'll make a reservation for six.
+s1_075	Practice makes it easier.
+s1_076	I will be back next week.
+s1_077	Please remember what I said. The telephone is ringing.
+s1_078	We need two more days to finish.
+s1_079	What time is it where you are?
+s1_080	Bring a water bottle too.
+s1_081	I used to play basketball in high school.
+s1_082	I sent it last night.
+s1_083	I've never thought about it that way.
+s1_084	Yesterday I heard this: The call is on Thursday.
+s1_085	Yesterday I heard this: I have a headache.
+s1_086	The telephone is ringing.
+s1_087	That sounds good to me.
+s1_088	Honestly, I have no idea.
+s1_089	Everyone here seems really friendly.
+s1_090	Did you finish the report?
+s1_091	We'll be standing most of the day.
+s1_092	I'll send it to you.
+s1_093	I can run three miles now.
+s1_094	We got home at two in the morning.
+s1_095	Yesterday I heard this: Give me a minute.
+s1_096	I'm stuck on the same problem.
+s1_097	She sleeps on my keyboard.
+s1_098	I'll bring a good book.
+s1_099	I go to the gym three times a week.
+s1_100	Yesterday I heard this: My hands feel cold.
+s1_101	It itched the whole time.
+s1_102	She comes here every Wednesday.
+s1_103	It was on sale.
+s1_104	Turn left at the next light.
+s1_105	The patient has trouble breathing.
+s1_106	Every day is a new chance.
+s1_107	You should come with me next time.
+s1_108	I didn't expect it to be so sad.
+s1_109	If you have any questions, just let me know and I'll explain.
+s1_110	My grandma taught me how to bake.
+s1_111	The soup is too hot right now.
+s1_112	I volunteer at the food bank.
+s1_113	Please remember what I said. Hello, can you hear me?
+s1_114	The second one looks cheaper.
+s1_115	Thank you for listening to me.
+s1_116	That really means a lot to me.
+s1_117	Please remember what I said. Good night!
+s1_118	We are ready to begin.
+s1_119	Can you explain that a little more?
+s1_120	Yesterday I heard this: Thank you for your help.
+s1_121	My grandmother is feeling better.
+s1_122	They have the best tacos in the city.
+s1_123	I feel sick today.
+s1_124	It feels like it just started.
+s1_125	It sounded very robotic.
+s1_126	He always asks the best questions.
+s1_127	I'm doing pretty well, how about you?
+s1_128	I renewed mine last year.
+s1_129	We should take a family photo.
+s1_130	Please remember what I said. The boy called his father.
+s1_131	He says hello.
+s1_132	Yesterday I heard this: Are you free on Saturday?
+s1_133	Yesterday I heard this: The old building is closed.
+s1_134	The view from the top was incredible.
+s1_135	Please remember what I said. The visit is on Tuesday.
+s1_136	Yesterday I heard this: My grandfather lives with us.
+s1_137	Yesterday I heard this: My throat feels sore.
+s1_138	Yesterday I heard this: Please call me tomorrow.
+s1_139	We finally made it.
+s1_140	We packed three hundred boxes last week.
+s1_141	I'll make banana bread on Sunday.
+s1_142	My throat feels sore.
+s1_143	I'm sorry I'm late.
+s1_144	Our house is near the school.
+s1_145	I need to see a doctor.
+s1_146	Ten people showed up to the party.
+s1_147	What kind of music do you like?
+s1_148	Can we meet after lunch tomorrow?
+s1_149	I've been looking forward to this conversation all week.
+s1_150	The baby finally fell asleep.
+s1_151	Yesterday I heard this: The girl is waiting outside.
+s1_152	My dad just retired last year.
+s1_153	Is it cold outside where you are?
+s1_154	The signal is weak.
+s1_155	Please remember what I said. She comes here every Wednesday.
+s1_156	I'm a little nervous right now.
+s1_157	Wow, you cut your hair.
+s1_158	The pills are in the bathroom cabinet.
+s1_159	Please remember what I said. I slept well last night.
+s1_160	It rained all morning here.
+s1_161	I learned a lot from my mentor.
+s1_162	I cleaned my whole apartment.
+s1_163	Yesterday I heard this: The weather looks bad today.
+s1_164	I completely agree with you.
+s1_165	The plant is still alive.
+s1_166	The van is parked behind the store.
+s1_167	Wear comfortable shoes.
+s1_168	Yesterday I heard this: The patient needs help.
+s1_169	Maybe I'll go next spring.
+s1_170	My sister thinks I cheated.
+s1_171	Let's look at it with fresh eyes.
+s1_172	I'd love to.
+s1_173	Yesterday I heard this: I slept well last night.
+s1_174	Yesterday I heard this: My phone battery is dead.
+s1_175	The weather looks bad today.
+s1_176	Please remember what I said. The hospital is nearby.
+s1_177	Please remember what I said. We are ready to begin.
+s1_178	Yesterday I heard this: The signal is weak.
+s1_179	I'll call you tomorrow.
+s1_180	We meet on Friday.
+s1_181	Please remember what I said. The deaf student uses captions.
+s1_182	Please remember what I said. The signal is weak.
+s1_183	I wore earplugs but it didn't help.
+s1_184	See you this evening.
+s1_185	Where is the bathroom?
+s1_186	I should have worn more sunscreen.
+s1_187	Please remember what I said. We went to the market.
+s1_188	Good luck with the rest of the judging.
+s1_189	Please remember what I said. That sounds good to me.
+s1_190	Please remember what I said. My throat feels sore.
+s1_191	Can we push it to four instead?
+s1_192	Could you put mustard on it?
+s1_193	Yesterday I heard this: See you this evening.
+s1_194	Yesterday I heard this: Hello, can you hear me?
+s1_195	Please put the plates by the sink.
+s1_196	Get the ones that are a little green.
+s1_197	I learned so much from it.
+s1_198	She gave me really good advice.
+s1_199	I'm the first in my family to go to college.
+s1_200	Yesterday I heard this: I feel tired after work.
+s1_201	Please remember what I said. I forgot my money.
+s1_202	Please remember what I said. We will meet on Sunday.
+s1_203	The baby is sleeping.
+s1_204	I woke up early this morning.
+s1_205	Please remember what I said. I woke up early this morning.
+s1_206	I think that color looks good on you.
+s1_207	Yes, I completely agree.
+s1_208	She makes the best apple pie.
+s1_209	I never thought of it like that.
+s1_210	Please do not speak so fast.
+s1_211	The train is faster during rush hour.
+s1_212	We could go out for dinner.
+s1_213	Schools are closed tomorrow.
+s1_214	The school opens tomorrow.
+s1_215	The kids are playing in the yard.
+s1_216	Good morning!
+s1_217	Don't give up so fast.
+s1_218	I knew you could do it.
+s1_219	Let's go to the park.
+s1_220	Please remember what I said. We meet on Friday.
+s1_221	Yesterday I heard this: The school opens tomorrow.
+s1_222	The bus was late this morning.
+s1_223	Please remember what I said. Can you hear me clearly?
+s1_224	Please remember what I said. Good morning!
+s1_225	Can you pick up some bananas?
+s1_226	What time is the meeting?
+s1_227	I'm still learning every day.
+s1_228	The medicine is on the table.
+s1_229	Make sure you drink some water.
+s1_230	Math was always my best subject.
+s1_231	Yesterday I heard this: Please do not speak so fast.
+s1_232	That's a lot cheaper than I expected.
+s1_233	I play the piano a little bit.
+s1_234	I met a lot of interesting people.
+s1_235	I'd go with the first option.
+s1_236	I'll just have water, thanks.
+s1_237	Yesterday I heard this: I will be back next week.
+s1_238	The meeting is on Monday.
+s1_239	Please sit on the bed.
+s1_240	Just tell me when and where.
+s1_241	Take care and have a good night.
+s1_242	Let's go over the plan again.
+s1_243	Yesterday I heard this: She is at the hospital.
+s1_244	I bought it last month.
+s1_245	What did you do this weekend?
+s1_246	It was about a robot that learns to paint.
+s1_247	Please remember what I said. The call is on Thursday.
+s1_248	I need a glass of water.
+s1_249	The old building is closed.
+s1_250	I think I missed what you said.

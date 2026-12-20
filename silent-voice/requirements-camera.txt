@@ -1,0 +1,24 @@
+# Lip reader (venv-live) and camera baselines (venv-camera). MediaPipe 1.x with numpy 2, for OpenCV 5, whose Windows
+# DirectShow honours MJPG asked for at open (OpenCV 4.10 gives the C920 5 fps YUY2 at 1080p).
+#   uv venv --python 3.11 venv-camera && uv pip install --python venv-camera/bin/python -r requirements-camera.txt
+torch>=2.4
+numpy>=2
+mediapipe==1.1.0
+opencv-python==5.0.0.93
+sentencepiece>=0.2
+six
+setuptools
+omegaconf>=2.3
+transformers>=4.51
+accelerate
+bitsandbytes
+huggingface_hub
+gdown
+jiwer>=3
+unidecode
+# Lip reader (venv-live): team bus and replay
+pyzmq>=26
+msgpack>=1.0
+# Emotion tag (lipread/expression.py): HSEmotion ONNX on CPU; the head is fitted with scikit-learn
+onnxruntime>=1.18
+scikit-learn>=1.3

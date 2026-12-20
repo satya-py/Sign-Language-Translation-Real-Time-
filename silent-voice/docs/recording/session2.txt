@@ -1,0 +1,250 @@
+s2_001	It's hard but very rewarding.
+s2_002	My friend will call you.
+s2_003	Thank you for your help.
+s2_004	The man in the blue coat is my uncle.
+s2_005	It's the big building on the right.
+s2_006	Add a pinch of salt and pepper.
+s2_007	I'll get us a table.
+s2_008	I'll drive if you want.
+s2_009	Pack a towel and some sunscreen.
+s2_010	Would you like a drink?
+s2_011	I watched a great movie last week.
+s2_012	I could eat a whole pizza right now.
+s2_013	Yesterday I heard this: That sounds good to me.
+s2_014	We adopted him from a shelter.
+s2_015	Sometimes too many questions.
+s2_016	I started running in the mornings.
+s2_017	He is waiting for the bus.
+s2_018	Yesterday I heard this: I will call tomorrow.
+s2_019	Where are you right now?
+s2_020	Yesterday I heard this: Can you hear me clearly?
+s2_021	Please remember what I said. The plant is still alive.
+s2_022	I'll text you the address.
+s2_023	We will meet on Sunday.
+s2_024	I feel tired after work.
+s2_025	I miss my mom's cooking.
+s2_026	Please remember what I said. I will call tomorrow.
+s2_027	Bring a pen and some paper.
+s2_028	I'll bring a blanket and some fruit.
+s2_029	Yesterday I heard this: I feel sick today.
+s2_030	Let me know if you need anything.
+s2_031	Yesterday I heard this: The plant is still alive.
+s2_032	My mom is a nurse.
+s2_033	The keys are on the table.
+s2_034	We're out of bread and eggs.
+s2_035	She stayed after class to help me.
+s2_036	I'm calling from the hackathon.
+s2_037	The doctor discussed diabetes with my family.
+s2_038	I think I slept about three hours.
+s2_039	The woman is waiting outside.
+s2_040	Yesterday I heard this: The signal looks strong.
+s2_041	I think we should leave now.
+s2_042	Yesterday I heard this: Hello, how are you today?
+s2_043	Yesterday I heard this: I forgot my money.
+s2_044	My father is at home.
+s2_045	I have a fever today.
+s2_046	Did you hear about the storm?
+s2_047	Yesterday I heard this: Please wait a minute.
+s2_048	Yesterday I heard this: My grandmother is feeling better.
+s2_049	Give me a minute.
+s2_050	I need to fix my bike this weekend.
+s2_051	Please remember what I said. Thank you for your help.
+s2_052	Please remember what I said. The girl is waiting outside.
+s2_053	I still want to check it.
+s2_054	I added the new numbers.
+s2_055	I really appreciate your help.
+s2_056	Yesterday I heard this: My father is at home.
+s2_057	I want to learn how to cook.
+s2_058	My landlord doesn't allow pets.
+s2_059	We should thank them.
+s2_060	I need some water.
+s2_061	I learned something new today.
+s2_062	Yesterday I heard this: No, I am still waiting.
+s2_063	Okay, I'm back.
+s2_064	What do you do for work?
+s2_065	I'm doing great today, thanks for asking.
+s2_066	Let us finish this work.
+s2_067	Please remember what I said. The school opens tomorrow.
+s2_068	Yesterday I heard this: I need some water.
+s2_069	I wonder if they've changed much.
+s2_070	No, I am still waiting.
+s2_071	Please remember what I said. No, I am still waiting.
+s2_072	I'm calling to check in on you.
+s2_073	Is it supposed to rain tomorrow?
+s2_074	The team worked really hard.
+s2_075	The chart is on page four.
+s2_076	Have you traveled much?
+s2_077	That was a lot easier than I thought.
+s2_078	I have a cough.
+s2_079	Yesterday I heard this: The visit is on Tuesday.
+s2_080	I believe in hard work.
+s2_081	My favorite food is ramen.
+s2_082	Yesterday I heard this: I need to see a doctor.
+s2_083	The room is big and the window is large.
+s2_084	It's been a long day but a good one.
+s2_085	I took the wrong exit.
+s2_086	Yesterday I heard this: He is waiting for the bus.
+s2_087	I want to build things that help people.
+s2_088	Are you free on Saturday?
+s2_089	Yesterday I heard this: The telephone is ringing.
+s2_090	Please remember what I said. I have a runny nose.
+s2_091	Please remember what I said. My friend will call you.
+s2_092	Yesterday I heard this: She feels healthy again.
+s2_093	The park gets busy on weekends.
+s2_094	Please remember what I said. I have a headache.
+s2_095	Winters there were very long.
+s2_096	The code is finally clean.
+s2_097	The tea is still too hot to drink.
+s2_098	My roommate plays the drums.
+s2_099	Do you like sushi?
+s2_100	Can you teach me that recipe?
+s2_101	Yesterday I heard this: What did you eat today?
+s2_102	I've heard the food is amazing.
+s2_103	I don't know how she does it.
+s2_104	Bye for now.
+s2_105	I slept well last night.
+s2_106	We tested it all night.
+s2_107	I really like machine learning.
+s2_108	I have a headache.
+s2_109	Someone found it and mailed it back.
+s2_110	Please remember what I said. What did you eat today?
+s2_111	That show is really funny.
+s2_112	I think it opens at eight.
+s2_113	Let's play again next week.
+s2_114	I need to pay my bills by Friday.
+s2_115	My family lives nearby.
+s2_116	Please remember what I said. We finished the work yesterday.
+s2_117	Let me check my calendar first.
+s2_118	Hello, can you hear me?
+s2_119	Please remember what I said. We will visit next month.
+s2_120	The photo looks nothing like me.
+s2_121	Please remember what I said. Please wait a minute.
+s2_122	Please remember what I said. The patient reported nausea.
+s2_123	Yesterday I heard this: We meet on Friday.
+s2_124	I have two sisters and one brother.
+s2_125	I think it's going to be sunny.
+s2_126	Yesterday I heard this: My family lives nearby.
+s2_127	Please remember what I said. Where is the bathroom?
+s2_128	Please call me tomorrow.
+s2_129	Do you want eggs or pancakes?
+s2_130	Yesterday I heard this: The appointment is this afternoon.
+s2_131	Yesterday I heard this: Let us finish this work.
+s2_132	Yesterday I heard this: We went to the market.
+s2_133	I feel alright today.
+s2_134	No problem at all.
+s2_135	How was your day so far?
+s2_136	My camera is better than my phone.
+s2_137	Please remember what I said. Our house is near the school.
+s2_138	Please remember what I said. My grandfather lives with us.
+s2_139	Do you have this in a bigger size?
+s2_140	Keep trying and you'll get there.
+s2_141	Please remember what I said. The appointment is this afternoon.
+s2_142	Maybe Spanish or French.
+s2_143	My grandfather lives with us.
+s2_144	My teachers believed in me.
+s2_145	Please remember what I said. Are you free on Saturday?
+s2_146	Please remember what I said. My mother called me today.
+s2_147	Yesterday I heard this: The computer stays idle during the call.
+s2_148	Please remember what I said. The man is speaking to the doctor.
+s2_149	Text me when you're on your way.
+s2_150	Yesterday I heard this: What time is the meeting?
+s2_151	I'm five minutes away.
+s2_152	Please remember what I said. The woman is waiting outside.
+s2_153	Yesterday I heard this: Our house is near the school.
+s2_154	We talked about music for an hour.
+s2_155	The signal looks strong.
+s2_156	I'm trying to drink more water.
+s2_157	I've tried everything I can think of.
+s2_158	I know a great place downtown.
+s2_159	Please wait a minute.
+s2_160	Yesterday I heard this: We will visit next month.
+s2_161	They still make me laugh every time.
+s2_162	Flights are cheaper in the fall.
+s2_163	I listen to a little bit of everything.
+s2_164	The visit is on Tuesday.
+s2_165	I want to make her proud.
+s2_166	We will visit next month.
+s2_167	Please remember what I said. What time is the meeting?
+s2_168	The tea is too hot.
+s2_169	Look at the sunset.
+s2_170	Nothing was missing.
+s2_171	He spends all day in the garden.
+s2_172	They will arrive tomorrow.
+s2_173	I'm calling from the hackathon right now.
+s2_174	I need a den for my new desk.
+s2_175	The patient reported nausea.
+s2_176	I'll make a sign for you.
+s2_177	Yesterday I heard this: The room is big and the window is large.
+s2_178	Please remember what I said. My family lives nearby.
+s2_179	Please remember what I said. The baby is sleeping.
+s2_180	Can you hear me clearly?
+s2_181	I hope everything works.
+s2_182	It must be very frustrating.
+s2_183	She feels healthy again.
+s2_184	I'm looking for a black jacket.
+s2_185	What did you eat today?
+s2_186	What are you in the mood for?
+s2_187	The room is pretty crowded today.
+s2_188	The boy called his father.
+s2_189	I'm getting a little hungry.
+s2_190	I'll stay late tonight to catch up.
+s2_191	Please remember what I said. The weather looks bad today.
+s2_192	The girl is waiting outside.
+s2_193	I'd like to visit Japan someday.
+s2_194	Yesterday I heard this: The little bag is small enough to carry.
+s2_195	Talking is something we take for granted.
+s2_196	I donated the hair I cut.
+s2_197	The music was so loud.
+s2_198	Please remember what I said. Please sit on the bed.
+s2_199	She bought a mat for her yoga class.
+s2_200	Can you come here?
+s2_201	Yesterday I heard this: I feel alright today.
+s2_202	I owe you one.
+s2_203	She is at the hospital.
+s2_204	Yesterday I heard this: The hospital is nearby.
+s2_205	Please remember what I said. The meeting is on Monday.
+s2_206	He came back with a big smile.
+s2_207	The computer stays idle during the call.
+s2_208	I got a really good deal.
+s2_209	Yesterday I heard this: The medicine is on the table.
+s2_210	Please remember what I said. See you this evening.
+s2_211	The hospital is nearby.
+s2_212	Please remember what I said. Please do not speak so fast.
+s2_213	You did a really good job.
+s2_214	Could you say that one more time?
+s2_215	Yesterday I heard this: Would you like a drink?
+s2_216	I've had way too much coffee.
+s2_217	Are you free on Thursday?
+s2_218	The little bag is small enough to carry.
+s2_219	I finally did my laundry.
+s2_220	Please remember what I said. Can you come here?
+s2_221	Yesterday I heard this: We will meet on Sunday.
+s2_222	I could hear every word.
+s2_223	Please remember what I said. The patient has trouble breathing.
+s2_224	My fan stopped working last night.
+s2_225	Please send me the link when you can.
+s2_226	Please remember what I said. He is waiting for the bus.
+s2_227	Please remember what I said. Let us finish this work.
+s2_228	I've always wanted to learn guitar.
+s2_229	What's your favorite movie?
+s2_230	I think the van needs new brakes.
+s2_231	We could split the cost if that works for you.
+s2_232	Please remember what I said. The patient needs help.
+s2_233	I'm saving money for a new laptop.
+s2_234	I signed up for a race in May.
+s2_235	Let's meet at the coffee shop on Main Street.
+s2_236	Yesterday I heard this: The patient has trouble breathing.
+s2_237	I usually wake up at seven.
+s2_238	I hope we can talk again soon.
+s2_239	Five of us went to the movies.
+s2_240	It's okay to ask for help.
+s2_241	We're a little behind schedule.
+s2_242	She's the strongest person I know.
+s2_243	Gas prices went up again.
+s2_244	Please remember what I said. They will arrive tomorrow.
+s2_245	Are you working today?
+s2_246	I feel much better now.
+s2_247	Yesterday I heard this: The patient reported nausea.
+s2_248	I don't really like spicy food.
+s2_249	Please remember what I said. The blind man needs directions.
+s2_250	We barely slept last night.

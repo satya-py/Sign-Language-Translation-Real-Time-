@@ -1,0 +1,5735 @@
+{
+ "speaker_01/session_01": [
+  {
+   "prompt": "I need to sit down",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s1_001"
+  },
+  {
+   "prompt": "I would like a smaller portion",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s1_002"
+  },
+  {
+   "prompt": "The exam is next week",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s1_003"
+  },
+  {
+   "prompt": "I cleaned my whole apartment.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s1_004"
+  },
+  {
+   "prompt": "I play the piano a little bit.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s1_005"
+  },
+  {
+   "id": "m1s1_rest_01",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I will call tomorrow.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m1s1_006"
+  },
+  {
+   "prompt": "I worked for eight hours",
+   "category": "Time",
+   "role": "unique",
+   "id": "m1s1_007"
+  },
+  {
+   "prompt": "I learned something new today.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s1_008"
+  },
+  {
+   "prompt": "I signed up for a race in May.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s1_009"
+  },
+  {
+   "prompt": "I am hungry again",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s1_010"
+  },
+  {
+   "prompt": "We can decide after dinner.",
+   "category": "General",
+   "role": "unique",
+   "id": "m1s1_011"
+  },
+  {
+   "prompt": "I want to visit my sister",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m1s1_012"
+  },
+  {
+   "prompt": "Bring a pen and some paper.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s1_013"
+  },
+  {
+   "prompt": "The plant is still alive.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s1_014"
+  },
+  {
+   "prompt": "I want to learn how to cook.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s1_015"
+  },
+  {
+   "prompt": "I need to see a dentist",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s1_016"
+  },
+  {
+   "prompt": "Where is my phone?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s1_017"
+  },
+  {
+   "prompt": "We packed three hundred boxes last week.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s1_018"
+  },
+  {
+   "prompt": "My room is on the second floor",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s1_019"
+  },
+  {
+   "prompt": "What did you eat today?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s1_020"
+  },
+  {
+   "prompt": "Please contact the nurse",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s1_021"
+  },
+  {
+   "prompt": "Can you show me the way?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s1_022"
+  },
+  {
+   "prompt": "We meet on Friday.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s1_023"
+  },
+  {
+   "prompt": "Are you free this evening?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s1_024"
+  },
+  {
+   "prompt": "It was on sale.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s1_025"
+  },
+  {
+   "prompt": "The doctor is on the way",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s1_026"
+  },
+  {
+   "prompt": "I want to make her proud.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s1_027"
+  },
+  {
+   "prompt": "I am waiting for the test results",
+   "category": "Health",
+   "role": "unique",
+   "id": "m1s1_028"
+  },
+  {
+   "prompt": "I'm calling from the hackathon.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s1_029"
+  },
+  {
+   "prompt": "I think I slept about three hours.",
+   "category": "General",
+   "role": "unique",
+   "id": "m1s1_030"
+  },
+  {
+   "prompt": "You should come with me next time.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s1_031"
+  },
+  {
+   "id": "m1s1_rest_02",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "Can we take a short break?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m1s1_032"
+  },
+  {
+   "prompt": "I donated the hair I cut.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m1s1_033"
+  },
+  {
+   "prompt": "I had pizza for dinner again.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s1_034"
+  },
+  {
+   "prompt": "I need a ride back",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s1_035"
+  },
+  {
+   "prompt": "Where are you right now?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s1_036"
+  },
+  {
+   "prompt": "My thumb hurts from typing all day.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s1_037"
+  },
+  {
+   "prompt": "I got a really good deal.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s1_038"
+  },
+  {
+   "prompt": "Please wait a minute.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s1_039"
+  },
+  {
+   "prompt": "I feel weak this morning",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s1_040"
+  },
+  {
+   "prompt": "I usually wake up at seven.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s1_041"
+  },
+  {
+   "prompt": "There is smoke in the hallway",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s1_042"
+  },
+  {
+   "prompt": "I bought it last month.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s1_043"
+  },
+  {
+   "prompt": "How can I reach you?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s1_044"
+  },
+  {
+   "prompt": "I need to check my messages",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s1_045"
+  },
+  {
+   "prompt": "The room is big and the window is large.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s1_046"
+  },
+  {
+   "prompt": "I want to call home",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s1_047"
+  },
+  {
+   "prompt": "I'll drive if you want.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s1_048"
+  },
+  {
+   "prompt": "Who is coming with us?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s1_049"
+  },
+  {
+   "prompt": "The trip takes two days",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s1_050"
+  },
+  {
+   "id": "m1s1_rest_03",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  }
+ ],
+ "speaker_01/session_02": [
+  {
+   "prompt": "I need a little more time",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_001"
+  },
+  {
+   "prompt": "Please help me with this bag",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_002"
+  },
+  {
+   "prompt": "I want to charge my phone",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m1s2_003"
+  },
+  {
+   "prompt": "I volunteer at the food bank.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_004"
+  },
+  {
+   "prompt": "I will call on Friday",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s2_005"
+  },
+  {
+   "prompt": "The code is finally clean.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_006"
+  },
+  {
+   "prompt": "Did you get my message?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_007"
+  },
+  {
+   "prompt": "I never thought of it like that.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_008"
+  },
+  {
+   "prompt": "I'll send it to you.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_009"
+  },
+  {
+   "prompt": "I'll send you a message later.",
+   "category": "General",
+   "role": "unique",
+   "id": "m1s2_010"
+  },
+  {
+   "id": "m1s2_rest_01",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I renewed mine last year.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_011"
+  },
+  {
+   "prompt": "We could go out for dinner.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_012"
+  },
+  {
+   "prompt": "I could hear every word.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m1s2_013"
+  },
+  {
+   "prompt": "Please help me find my shoes",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_014"
+  },
+  {
+   "prompt": "I met a lot of interesting people.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_015"
+  },
+  {
+   "prompt": "Our dog is named Max.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_016"
+  },
+  {
+   "prompt": "There are twelve people here",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s2_017"
+  },
+  {
+   "prompt": "Do you have a napkin?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_018"
+  },
+  {
+   "prompt": "I feel better today",
+   "category": "Health",
+   "role": "unique",
+   "id": "m1s2_019"
+  },
+  {
+   "prompt": "I need a pair of socks",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_020"
+  },
+  {
+   "prompt": "Bye for now.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_021"
+  },
+  {
+   "prompt": "I'd go with the first option.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_022"
+  },
+  {
+   "prompt": "How was your journey?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m1s2_023"
+  },
+  {
+   "prompt": "I have a headache.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_024"
+  },
+  {
+   "prompt": "The school opens tomorrow.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_025"
+  },
+  {
+   "prompt": "Which way should I turn?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_026"
+  },
+  {
+   "id": "m1s2_rest_02",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "Can you come here?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_027"
+  },
+  {
+   "prompt": "Please stay nearby",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_028"
+  },
+  {
+   "prompt": "Let us finish this work.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_029"
+  },
+  {
+   "prompt": "My phone battery is dead.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_030"
+  },
+  {
+   "prompt": "I would like some more soup",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m1s2_031"
+  },
+  {
+   "prompt": "Please call me tomorrow.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_032"
+  },
+  {
+   "prompt": "Honestly, I have no idea.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_033"
+  },
+  {
+   "prompt": "The tea is too hot.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_034"
+  },
+  {
+   "prompt": "There is a problem with the door",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_035"
+  },
+  {
+   "prompt": "I don't know how she does it.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_036"
+  },
+  {
+   "prompt": "We will visit next month.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_037"
+  },
+  {
+   "prompt": "Where do you live?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_038"
+  },
+  {
+   "prompt": "Where is the bathroom?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_039"
+  },
+  {
+   "prompt": "Let's go over the plan again.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_040"
+  },
+  {
+   "prompt": "My back hurts today",
+   "category": "Health",
+   "role": "unique",
+   "id": "m1s2_041"
+  },
+  {
+   "prompt": "I haven't taken a day off in months.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_042"
+  },
+  {
+   "prompt": "I need a bigger chair",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_043"
+  },
+  {
+   "prompt": "I'm saving money for a new laptop.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_044"
+  },
+  {
+   "prompt": "Pack a towel and some sunscreen.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_045"
+  },
+  {
+   "prompt": "Is this seat taken?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_046"
+  },
+  {
+   "prompt": "My teachers believed in me.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_047"
+  },
+  {
+   "id": "m1s2_rest_03",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I believe in hard work.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_048"
+  },
+  {
+   "prompt": "I want to sit near the front",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m1s2_049"
+  },
+  {
+   "prompt": "Is the food ready?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_050"
+  },
+  {
+   "prompt": "I woke up early this morning.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_051"
+  },
+  {
+   "prompt": "Where is the reception desk?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m1s2_052"
+  },
+  {
+   "prompt": "Did you finish your work?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_053"
+  },
+  {
+   "prompt": "I need a glass of water.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_054"
+  },
+  {
+   "prompt": "My car is parked outside.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_055"
+  },
+  {
+   "prompt": "It's just a regular checkup.",
+   "category": "General",
+   "role": "unique",
+   "id": "m1s2_056"
+  },
+  {
+   "prompt": "Please put my bag down",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_057"
+  },
+  {
+   "prompt": "What happened this morning?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_058"
+  },
+  {
+   "prompt": "I'll make a sign for you.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_059"
+  },
+  {
+   "prompt": "Yes, I completely agree.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m1s2_060"
+  },
+  {
+   "prompt": "Please open the window",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_061"
+  },
+  {
+   "prompt": "I am ready to leave",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_062"
+  },
+  {
+   "prompt": "Where is the nearest exit?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m1s2_063"
+  },
+  {
+   "prompt": "Flights are cheaper in the fall.",
+   "category": "General",
+   "role": "unique",
+   "id": "m1s2_064"
+  },
+  {
+   "prompt": "What day is it today?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_065"
+  },
+  {
+   "prompt": "My leg feels much better",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_066"
+  },
+  {
+   "prompt": "Can I come in?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_067"
+  },
+  {
+   "prompt": "It was great talking to you.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_068"
+  },
+  {
+   "prompt": "I have a sore throat",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_069"
+  },
+  {
+   "prompt": "I need a ride to the hospital",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_070"
+  },
+  {
+   "prompt": "The hospital is nearby.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_071"
+  },
+  {
+   "prompt": "That sounds really busy.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_072"
+  },
+  {
+   "prompt": "I haven't seen them in five years.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_073"
+  },
+  {
+   "prompt": "I need a quiet place",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_074"
+  },
+  {
+   "prompt": "Most things turn out fine.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_075"
+  },
+  {
+   "id": "m1s2_rest_04",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I prefer cold water",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_076"
+  },
+  {
+   "prompt": "I owe you one.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_077"
+  },
+  {
+   "prompt": "Please switch on the fan",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_078"
+  },
+  {
+   "prompt": "Please close the curtains",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_079"
+  },
+  {
+   "prompt": "My hand feels numb",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_080"
+  },
+  {
+   "prompt": "I am ready for breakfast",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_081"
+  },
+  {
+   "prompt": "I need a wheelchair",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_082"
+  },
+  {
+   "prompt": "I need my phone charger",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_083"
+  },
+  {
+   "prompt": "Are you feeling better?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_084"
+  },
+  {
+   "prompt": "I have an allergy",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_085"
+  },
+  {
+   "prompt": "My appointment is tomorrow",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_086"
+  },
+  {
+   "prompt": "The band played for three hours.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_087"
+  },
+  {
+   "prompt": "I cut my finger",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_088"
+  },
+  {
+   "id": "m1s2_rest_05",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "The energy here is incredible.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_089"
+  },
+  {
+   "prompt": "Mistakes help you learn.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_090"
+  },
+  {
+   "prompt": "I want to listen to music",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_091"
+  },
+  {
+   "prompt": "The man in the blue coat is my uncle.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_092"
+  },
+  {
+   "prompt": "I want to wash my hands",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_093"
+  },
+  {
+   "prompt": "I've always wanted to learn guitar.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_094"
+  },
+  {
+   "prompt": "Please keep the door open",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_095"
+  },
+  {
+   "prompt": "Please turn down the music",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_096"
+  },
+  {
+   "prompt": "Please send someone upstairs",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_097"
+  },
+  {
+   "prompt": "My ears are ringing",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_098"
+  },
+  {
+   "prompt": "We are ready to begin.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_099"
+  },
+  {
+   "prompt": "My grandma taught me how to bake.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_100"
+  },
+  {
+   "prompt": "Please turn off the television",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s2_101"
+  },
+  {
+   "prompt": "I need to speak to my friend",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m1s2_102"
+  },
+  {
+   "prompt": "The weather looks bad today.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_103"
+  },
+  {
+   "prompt": "Don't give up so fast.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_104"
+  },
+  {
+   "prompt": "Can we meet after lunch tomorrow?",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_105"
+  },
+  {
+   "prompt": "I learned so much from it.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_106"
+  },
+  {
+   "prompt": "I knew you could do it.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m1s2_107"
+  },
+  {
+   "prompt": "She feels healthy again.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_108"
+  },
+  {
+   "prompt": "There is a clinic nearby",
+   "category": "Health",
+   "role": "unique",
+   "id": "m1s2_109"
+  },
+  {
+   "prompt": "Can I borrow your pen?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_110"
+  },
+  {
+   "prompt": "My friend will call you.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_111"
+  },
+  {
+   "prompt": "My throat feels sore.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_112"
+  },
+  {
+   "prompt": "Another team made a music app.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_113"
+  },
+  {
+   "prompt": "I fell asleep on the plane.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_114"
+  },
+  {
+   "prompt": "We need three chairs",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s2_115"
+  },
+  {
+   "prompt": "Do you need any help?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_116"
+  },
+  {
+   "prompt": "I'm trying to drink more water.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s2_117"
+  },
+  {
+   "id": "m1s2_rest_06",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "What time is the meeting?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s2_118"
+  },
+  {
+   "prompt": "Don't forget your passport.",
+   "category": "General",
+   "role": "unique",
+   "id": "m1s2_119"
+  },
+  {
+   "prompt": "I have two tickets",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s2_120"
+  },
+  {
+   "prompt": "Can you repeat that slowly?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s2_121"
+  },
+  {
+   "prompt": "The room is pretty crowded today.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_122"
+  },
+  {
+   "prompt": "Please bring the first aid kit",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_123"
+  },
+  {
+   "prompt": "Please bring my glasses",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s2_124"
+  },
+  {
+   "prompt": "The computer stays idle during the call.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s2_125"
+  }
+ ],
+ "speaker_01/session_03": [
+  {
+   "prompt": "What did you do this weekend?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_001"
+  },
+  {
+   "prompt": "I'm thinking about getting a cat.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_002"
+  },
+  {
+   "prompt": "Don't forget to feed the fish before you leave.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_003"
+  },
+  {
+   "prompt": "Is the shop still open?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m1s3_004"
+  },
+  {
+   "prompt": "Someone needs help outside",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s3_005"
+  },
+  {
+   "prompt": "The meeting is on Monday.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m1s3_006"
+  },
+  {
+   "prompt": "Can you see the screen?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_007"
+  },
+  {
+   "prompt": "Please check the address again",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s3_008"
+  },
+  {
+   "prompt": "The photo looks nothing like me.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_009"
+  },
+  {
+   "prompt": "Let's book it before prices go up.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_010"
+  },
+  {
+   "prompt": "Where can I buy a ticket?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_011"
+  },
+  {
+   "id": "m1s3_rest_01",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I would like a fresh pillow",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s3_012"
+  },
+  {
+   "prompt": "I think the van needs new brakes.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_013"
+  },
+  {
+   "prompt": "Please leave the light on",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m1s3_014"
+  },
+  {
+   "prompt": "Make sure you drink some water.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_015"
+  },
+  {
+   "prompt": "Do you know the address?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m1s3_016"
+  },
+  {
+   "prompt": "The pharmacy is closed",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s3_017"
+  },
+  {
+   "prompt": "I need five more minutes",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s3_018"
+  },
+  {
+   "prompt": "Are you free on Saturday?",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m1s3_019"
+  },
+  {
+   "prompt": "We stayed for four days",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s3_020"
+  },
+  {
+   "prompt": "We adopted him from a shelter.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_021"
+  },
+  {
+   "prompt": "We should thank them.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_022"
+  },
+  {
+   "prompt": "I miss my mom's cooking.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_023"
+  },
+  {
+   "prompt": "I need to fix my bike this weekend.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_024"
+  },
+  {
+   "prompt": "It was about a robot that learns to paint.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_025"
+  },
+  {
+   "prompt": "I'll get us a table.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_026"
+  },
+  {
+   "prompt": "Can you bring my bag?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_027"
+  },
+  {
+   "prompt": "My eyes are watering",
+   "category": "Health",
+   "role": "unique",
+   "id": "m1s3_028"
+  },
+  {
+   "prompt": "My landlord doesn't allow pets.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_029"
+  },
+  {
+   "prompt": "My vision is blurry",
+   "category": "Health",
+   "role": "unique",
+   "id": "m1s3_030"
+  },
+  {
+   "prompt": "Where are the others?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_031"
+  },
+  {
+   "id": "m1s3_rest_02",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I would like a little rice",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s3_032"
+  },
+  {
+   "prompt": "The pain is getting worse",
+   "category": "Health",
+   "role": "unique",
+   "id": "m1s3_033"
+  },
+  {
+   "prompt": "Can you wait outside?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_034"
+  },
+  {
+   "prompt": "Will it rain today?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_035"
+  },
+  {
+   "prompt": "What time is it where you are?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_036"
+  },
+  {
+   "prompt": "Would you like some tea?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_037"
+  },
+  {
+   "prompt": "I grew up in a small town.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_038"
+  },
+  {
+   "prompt": "My stomach hurts after meals",
+   "category": "Health",
+   "role": "unique",
+   "id": "m1s3_039"
+  },
+  {
+   "prompt": "Do you have a minute?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_040"
+  },
+  {
+   "prompt": "I prefer a seat near the window",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s3_041"
+  },
+  {
+   "prompt": "I need help right away",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s3_042"
+  },
+  {
+   "prompt": "My grandmother is feeling better.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_043"
+  },
+  {
+   "prompt": "I wore earplugs but it didn't help.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_044"
+  },
+  {
+   "prompt": "The next class is on Tuesday",
+   "category": "Time",
+   "role": "unique",
+   "id": "m1s3_045"
+  },
+  {
+   "prompt": "The exit is on the left",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s3_046"
+  },
+  {
+   "prompt": "We're going to get dinner together.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_047"
+  },
+  {
+   "id": "m1s3_rest_03",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "The kids are playing in the yard.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_048"
+  },
+  {
+   "prompt": "It is half past five",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s3_049"
+  },
+  {
+   "prompt": "Please move the table closer",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s3_050"
+  },
+  {
+   "prompt": "Is the train on time?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m1s3_051"
+  },
+  {
+   "prompt": "Keep trying and you'll get there.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_052"
+  },
+  {
+   "prompt": "Please pass the salt",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s3_053"
+  },
+  {
+   "prompt": "Everyone says that about their photo.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_054"
+  },
+  {
+   "prompt": "We will meet on Sunday.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_055"
+  },
+  {
+   "prompt": "Is there a lift nearby?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_056"
+  },
+  {
+   "prompt": "Turn left at the next light.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_057"
+  },
+  {
+   "prompt": "We're out of bread and eggs.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_058"
+  },
+  {
+   "prompt": "Please put my phone here",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s3_059"
+  },
+  {
+   "prompt": "No problem at all.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_060"
+  },
+  {
+   "prompt": "My knee hurts when I walk",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s3_061"
+  },
+  {
+   "prompt": "Please do not speak so fast.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_062"
+  },
+  {
+   "prompt": "I grew up in California.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_063"
+  },
+  {
+   "prompt": "The store closes at six",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s3_064"
+  },
+  {
+   "prompt": "The waiting room is full",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s3_065"
+  },
+  {
+   "prompt": "I could eat a whole pizza right now.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_066"
+  },
+  {
+   "prompt": "I would like a cup of coffee",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s3_067"
+  },
+  {
+   "prompt": "What time is the next bus?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_068"
+  },
+  {
+   "prompt": "The music was so loud.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_069"
+  },
+  {
+   "prompt": "I need to see a doctor.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_070"
+  },
+  {
+   "prompt": "I need to change my clothes",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m1s3_071"
+  },
+  {
+   "prompt": "Don't forget the frisbee.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_072"
+  },
+  {
+   "id": "m1s3_rest_04",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "Please tell the doctor I am here",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s3_073"
+  },
+  {
+   "prompt": "What do you do for work?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_074"
+  },
+  {
+   "prompt": "Good luck with the rest of the judging.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_075"
+  },
+  {
+   "prompt": "I'll call you tomorrow.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_076"
+  },
+  {
+   "prompt": "I have a dry cough",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s3_077"
+  },
+  {
+   "prompt": "I added the new numbers.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_078"
+  },
+  {
+   "prompt": "How long will it take?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_079"
+  },
+  {
+   "prompt": "The first bus leaves at dawn",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s3_080"
+  },
+  {
+   "prompt": "Give me a minute.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m1s3_081"
+  },
+  {
+   "prompt": "My birthday is in June",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s3_082"
+  },
+  {
+   "prompt": "The view from the top was incredible.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_083"
+  },
+  {
+   "prompt": "The keys are on the table.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_084"
+  },
+  {
+   "prompt": "It works much better now.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m1s3_085"
+  },
+  {
+   "prompt": "The show starts at seven",
+   "category": "Time",
+   "role": "unique",
+   "id": "m1s3_086"
+  },
+  {
+   "prompt": "Nothing was missing.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m1s3_087"
+  },
+  {
+   "prompt": "I need a clean towel",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s3_088"
+  },
+  {
+   "prompt": "We spent most of the night trying to make it faster.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_089"
+  },
+  {
+   "prompt": "She makes the best apple pie.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_090"
+  },
+  {
+   "prompt": "Please sit on the bed.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_091"
+  },
+  {
+   "prompt": "I feel sick today.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_092"
+  },
+  {
+   "prompt": "I should have worn more sunscreen.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_093"
+  },
+  {
+   "prompt": "Please wait for fifteen minutes",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s3_094"
+  },
+  {
+   "prompt": "I arrived at eight this morning",
+   "category": "Time",
+   "role": "unique",
+   "id": "m1s3_095"
+  },
+  {
+   "prompt": "I sent it last night.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_096"
+  },
+  {
+   "id": "m1s3_rest_05",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "My camera is better than my phone.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_097"
+  },
+  {
+   "prompt": "That's a lot cheaper than I expected.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_098"
+  },
+  {
+   "prompt": "Do you understand me?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_099"
+  },
+  {
+   "prompt": "What kind of music do you like?",
+   "category": "General",
+   "role": "unique",
+   "id": "m1s3_100"
+  },
+  {
+   "prompt": "It is almost eleven",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s3_101"
+  },
+  {
+   "prompt": "The baby finally fell asleep.",
+   "category": "General",
+   "role": "shared",
+   "id": "m1s3_102"
+  },
+  {
+   "prompt": "My ankle is swollen",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s3_103"
+  },
+  {
+   "prompt": "I'm so proud of you.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_104"
+  },
+  {
+   "prompt": "I've been looking forward to this conversation all week.",
+   "category": "General",
+   "role": "unique",
+   "id": "m1s3_105"
+  },
+  {
+   "prompt": "What is your name?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_106"
+  },
+  {
+   "prompt": "I didn't expect it to be so sad.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_107"
+  },
+  {
+   "prompt": "Our train is twenty minutes late",
+   "category": "Time",
+   "role": "shared",
+   "id": "m1s3_108"
+  },
+  {
+   "prompt": "I'd love to.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m1s3_109"
+  },
+  {
+   "prompt": "Can you open the door?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m1s3_110"
+  },
+  {
+   "prompt": "Gas prices went up again.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_111"
+  },
+  {
+   "prompt": "I slept well last night.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_112"
+  },
+  {
+   "prompt": "My family lives nearby.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_113"
+  },
+  {
+   "prompt": "I need a pen and paper",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m1s3_114"
+  },
+  {
+   "prompt": "Are you ready to go?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m1s3_115"
+  },
+  {
+   "prompt": "The food here has been pretty good.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_116"
+  },
+  {
+   "prompt": "I need a nap.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m1s3_117"
+  },
+  {
+   "id": "m1s3_rest_06",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "The nurse called back",
+   "category": "Health",
+   "role": "shared",
+   "id": "m1s3_118"
+  },
+  {
+   "prompt": "I'm still learning every day.",
+   "category": "General",
+   "role": "unique",
+   "id": "m1s3_119"
+  },
+  {
+   "prompt": "I'll bring a good book.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_120"
+  },
+  {
+   "prompt": "Wear comfortable shoes.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_121"
+  },
+  {
+   "prompt": "We finally made it.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m1s3_122"
+  },
+  {
+   "prompt": "I'll make a reservation for six.",
+   "category": "General",
+   "role": "unique",
+   "id": "m1s3_123"
+  },
+  {
+   "prompt": "Please bring me a spoon",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m1s3_124"
+  },
+  {
+   "prompt": "We barely slept last night.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m1s3_125"
+  }
+ ],
+ "speaker_02/session_01": [
+  {
+   "prompt": "Bring a water bottle too.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s1_001"
+  },
+  {
+   "prompt": "Just tell me when and where.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s1_002"
+  },
+  {
+   "prompt": "I cleaned my whole apartment.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s1_003"
+  },
+  {
+   "prompt": "Bring a pen and some paper.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s1_004"
+  },
+  {
+   "prompt": "There is smoke in the hallway",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s1_005"
+  },
+  {
+   "prompt": "Are you free this evening?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s1_006"
+  },
+  {
+   "id": "m2s1_rest_01",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I had pizza for dinner again.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s1_007"
+  },
+  {
+   "prompt": "Can you believe how fast this year went?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s1_008"
+  },
+  {
+   "prompt": "How can I reach you?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s1_009"
+  },
+  {
+   "prompt": "I'm calling from the hackathon right now.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s1_010"
+  },
+  {
+   "prompt": "The meeting starts at nine",
+   "category": "Time",
+   "role": "unique",
+   "id": "m2s1_011"
+  },
+  {
+   "prompt": "Who is coming with us?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s1_012"
+  },
+  {
+   "prompt": "I usually wake up at seven.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s1_013"
+  },
+  {
+   "prompt": "I would like a smaller portion",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s1_014"
+  },
+  {
+   "prompt": "The plant is still alive.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s1_015"
+  },
+  {
+   "prompt": "I feel alright today.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s1_016"
+  },
+  {
+   "prompt": "We tested it all night.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m2s1_017"
+  },
+  {
+   "prompt": "I watched a great movie last week.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s1_018"
+  },
+  {
+   "prompt": "I feel weak this morning",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s1_019"
+  },
+  {
+   "prompt": "Can you show me the way?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s1_020"
+  },
+  {
+   "prompt": "I'll drive if you want.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s1_021"
+  },
+  {
+   "prompt": "I want to call home",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s1_022"
+  },
+  {
+   "prompt": "I'm calling from the hackathon.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s1_023"
+  },
+  {
+   "prompt": "I need to sit down",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s1_024"
+  },
+  {
+   "prompt": "Where are you right now?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s1_025"
+  },
+  {
+   "id": "m2s1_rest_02",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "Where is my phone?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s1_026"
+  },
+  {
+   "prompt": "I need to check my messages",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s1_027"
+  },
+  {
+   "prompt": "My room is on the second floor",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s1_028"
+  },
+  {
+   "prompt": "I got a really good deal.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s1_029"
+  },
+  {
+   "prompt": "I am hungry again",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s1_030"
+  },
+  {
+   "prompt": "I need a ride back",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s1_031"
+  },
+  {
+   "prompt": "The doctor is on the way",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s1_032"
+  },
+  {
+   "prompt": "I bought it last month.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s1_033"
+  },
+  {
+   "prompt": "The baby is sleeping.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s1_034"
+  },
+  {
+   "prompt": "The trip takes two days",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s1_035"
+  },
+  {
+   "prompt": "I learned something new today.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s1_036"
+  },
+  {
+   "prompt": "I feel much better now.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s1_037"
+  },
+  {
+   "prompt": "Is there a problem?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m2s1_038"
+  },
+  {
+   "prompt": "We packed three hundred boxes last week.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s1_039"
+  },
+  {
+   "prompt": "She comes here every Wednesday.",
+   "category": "General",
+   "role": "unique",
+   "id": "m2s1_040"
+  },
+  {
+   "prompt": "We meet on Friday.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s1_041"
+  },
+  {
+   "prompt": "Please help me book a ticket",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m2s1_042"
+  },
+  {
+   "prompt": "The medicine is on the table.",
+   "category": "General",
+   "role": "unique",
+   "id": "m2s1_043"
+  },
+  {
+   "prompt": "Do you like sushi?",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m2s1_044"
+  },
+  {
+   "prompt": "The lift is out of order",
+   "category": "Health",
+   "role": "unique",
+   "id": "m2s1_045"
+  },
+  {
+   "prompt": "What did you eat today?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s1_046"
+  },
+  {
+   "id": "m2s1_rest_03",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "The exam is next week",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s1_047"
+  },
+  {
+   "prompt": "It was on sale.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s1_048"
+  },
+  {
+   "prompt": "I need to see a dentist",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s1_049"
+  },
+  {
+   "prompt": "Please contact the nurse",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s1_050"
+  }
+ ],
+ "speaker_02/session_02": [
+  {
+   "prompt": "Who called me yesterday?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m2s2_001"
+  },
+  {
+   "prompt": "I got a really bad sunburn.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_002"
+  },
+  {
+   "prompt": "I need a little more time",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_003"
+  },
+  {
+   "prompt": "I want to wash my hands",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_004"
+  },
+  {
+   "prompt": "Thanks for being so patient with me.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_005"
+  },
+  {
+   "prompt": "We should thank them.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_006"
+  },
+  {
+   "prompt": "I'm getting a little hungry.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_007"
+  },
+  {
+   "prompt": "My knee hurts when I walk",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_008"
+  },
+  {
+   "prompt": "My leg feels much better",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_009"
+  },
+  {
+   "prompt": "My phone battery is dead.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_010"
+  },
+  {
+   "id": "m2s2_rest_01",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "No, I am still waiting.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_011"
+  },
+  {
+   "prompt": "Someone needs help outside",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_012"
+  },
+  {
+   "prompt": "My family lives nearby.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_013"
+  },
+  {
+   "prompt": "I need my hearing aid",
+   "category": "Health",
+   "role": "unique",
+   "id": "m2s2_014"
+  },
+  {
+   "prompt": "Make sure you drink some water.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_015"
+  },
+  {
+   "prompt": "The exit is on the left",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_016"
+  },
+  {
+   "prompt": "Enjoy the rest of your evening.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_017"
+  },
+  {
+   "prompt": "My ankle is swollen",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_018"
+  },
+  {
+   "prompt": "It was great talking to you.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_019"
+  },
+  {
+   "prompt": "I need a warm blanket",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m2s2_020"
+  },
+  {
+   "prompt": "Please do not speak so fast.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_021"
+  },
+  {
+   "prompt": "What time is the next bus?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s2_022"
+  },
+  {
+   "prompt": "I should have worn more sunscreen.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_023"
+  },
+  {
+   "prompt": "Where did you put the keys?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m2s2_024"
+  },
+  {
+   "prompt": "I forgot my charger at home.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_025"
+  },
+  {
+   "prompt": "Is this seat taken?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s2_026"
+  },
+  {
+   "prompt": "Mistakes help you learn.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_027"
+  },
+  {
+   "prompt": "Can you write that down?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m2s2_028"
+  },
+  {
+   "id": "m2s2_rest_02",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "Everyone says that about their photo.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_029"
+  },
+  {
+   "prompt": "Do you understand me?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s2_030"
+  },
+  {
+   "prompt": "Are you ready to go?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s2_031"
+  },
+  {
+   "prompt": "Will it rain today?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s2_032"
+  },
+  {
+   "prompt": "I prefer cold water",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_033"
+  },
+  {
+   "prompt": "Bye for now.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_034"
+  },
+  {
+   "prompt": "Is there a lift nearby?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s2_035"
+  },
+  {
+   "prompt": "We could go out for dinner.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_036"
+  },
+  {
+   "prompt": "The first bus leaves at dawn",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s2_037"
+  },
+  {
+   "prompt": "I prefer a seat near the window",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_038"
+  },
+  {
+   "prompt": "The signal looks strong.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_039"
+  },
+  {
+   "prompt": "Practice makes it easier.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m2s2_040"
+  },
+  {
+   "prompt": "My appointment is tomorrow",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_041"
+  },
+  {
+   "prompt": "I owe you one.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_042"
+  },
+  {
+   "prompt": "I'll get us a table.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_043"
+  },
+  {
+   "prompt": "Where is the bathroom?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_044"
+  },
+  {
+   "prompt": "I miss my mom's cooking.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_045"
+  },
+  {
+   "prompt": "We finally made it.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_046"
+  },
+  {
+   "prompt": "I need a clean towel",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_047"
+  },
+  {
+   "prompt": "We got home at two in the morning.",
+   "category": "General",
+   "role": "unique",
+   "id": "m2s2_048"
+  },
+  {
+   "prompt": "I need a new notebook",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m2s2_049"
+  },
+  {
+   "id": "m2s2_rest_03",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "Get the ones that are a little green.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_050"
+  },
+  {
+   "prompt": "My hand feels numb",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_051"
+  },
+  {
+   "prompt": "No problem at all.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_052"
+  },
+  {
+   "prompt": "She makes the best apple pie.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_053"
+  },
+  {
+   "prompt": "I hope everything works.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m2s2_054"
+  },
+  {
+   "prompt": "Hello, how are you today?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_055"
+  },
+  {
+   "prompt": "Let us finish this work.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_056"
+  },
+  {
+   "prompt": "Our train is twenty minutes late",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s2_057"
+  },
+  {
+   "prompt": "What happened this morning?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s2_058"
+  },
+  {
+   "prompt": "Do you want eggs or pancakes?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_059"
+  },
+  {
+   "prompt": "Hello, can you hear me?",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m2s2_060"
+  },
+  {
+   "prompt": "Can you wait outside?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s2_061"
+  },
+  {
+   "prompt": "Please help me find my shoes",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_062"
+  },
+  {
+   "prompt": "I believe in hard work.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_063"
+  },
+  {
+   "prompt": "I met a lot of interesting people.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_064"
+  },
+  {
+   "prompt": "Don't give up so fast.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_065"
+  },
+  {
+   "prompt": "Please help me with this bag",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_066"
+  },
+  {
+   "prompt": "I'd go with the first option.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_067"
+  },
+  {
+   "prompt": "I'll call you tomorrow.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_068"
+  },
+  {
+   "prompt": "We are ready to begin.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_069"
+  },
+  {
+   "prompt": "Please send someone upstairs",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_070"
+  },
+  {
+   "prompt": "Are we going the right way?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m2s2_071"
+  },
+  {
+   "prompt": "My ears are ringing",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_072"
+  },
+  {
+   "prompt": "That sounds really busy.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_073"
+  },
+  {
+   "id": "m2s2_rest_04",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "The baby finally fell asleep.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_074"
+  },
+  {
+   "prompt": "I need to fix my bike this weekend.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_075"
+  },
+  {
+   "prompt": "Please open the window",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_076"
+  },
+  {
+   "prompt": "I have two tickets",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s2_077"
+  },
+  {
+   "prompt": "What do you do for work?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_078"
+  },
+  {
+   "prompt": "Please bring my glasses",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_079"
+  },
+  {
+   "prompt": "Which way should I turn?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s2_080"
+  },
+  {
+   "prompt": "What would you like to eat?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m2s2_081"
+  },
+  {
+   "prompt": "Have you traveled much?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_082"
+  },
+  {
+   "prompt": "I need a quiet place",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_083"
+  },
+  {
+   "prompt": "I want to walk in the garden",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m2s2_084"
+  },
+  {
+   "prompt": "I never thought of it like that.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_085"
+  },
+  {
+   "prompt": "I need a pair of socks",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_086"
+  },
+  {
+   "prompt": "I need five more minutes",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s2_087"
+  },
+  {
+   "prompt": "I found twenty dollars in my pocket.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_088"
+  },
+  {
+   "prompt": "She is at the hospital.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_089"
+  },
+  {
+   "prompt": "I'll bring my notes.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_090"
+  },
+  {
+   "prompt": "I wore earplugs but it didn't help.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_091"
+  },
+  {
+   "prompt": "Please tell the doctor I am here",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_092"
+  },
+  {
+   "prompt": "I need help right away",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_093"
+  },
+  {
+   "prompt": "Please pass the salt",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_094"
+  },
+  {
+   "prompt": "There are twelve people here",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s2_095"
+  },
+  {
+   "prompt": "Don't forget to feed the fish before you leave.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_096"
+  },
+  {
+   "id": "m2s2_rest_05",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I finally did my laundry.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m2s2_097"
+  },
+  {
+   "prompt": "I can run three miles now.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_098"
+  },
+  {
+   "prompt": "Where are the others?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s2_099"
+  },
+  {
+   "prompt": "What day is it today?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s2_100"
+  },
+  {
+   "prompt": "I added the new numbers.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_101"
+  },
+  {
+   "prompt": "I should probably go to bed soon.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_102"
+  },
+  {
+   "prompt": "Where do you live?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s2_103"
+  },
+  {
+   "prompt": "I am looking for my keys",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m2s2_104"
+  },
+  {
+   "prompt": "What time is the meeting?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_105"
+  },
+  {
+   "prompt": "I'll call you back in a bit.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_106"
+  },
+  {
+   "prompt": "Our dog is named Max.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_107"
+  },
+  {
+   "prompt": "My mom is a nurse.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m2s2_108"
+  },
+  {
+   "prompt": "Can you teach me that recipe?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_109"
+  },
+  {
+   "prompt": "I'm trying to drink more water.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_110"
+  },
+  {
+   "prompt": "I'd like to visit Japan someday.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_111"
+  },
+  {
+   "prompt": "I want to take a break",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m2s2_112"
+  },
+  {
+   "prompt": "I would like a cup of coffee",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_113"
+  },
+  {
+   "prompt": "Do you have this in a bigger size?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_114"
+  },
+  {
+   "id": "m2s2_rest_06",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "The child has a stomach ache.",
+   "category": "General",
+   "role": "unique",
+   "id": "m2s2_115"
+  },
+  {
+   "prompt": "That's a lot cheaper than I expected.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s2_116"
+  },
+  {
+   "prompt": "I want to listen to music",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_117"
+  },
+  {
+   "prompt": "The waiting room is full",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_118"
+  },
+  {
+   "prompt": "Rent is getting really expensive.",
+   "category": "General",
+   "role": "unique",
+   "id": "m2s2_119"
+  },
+  {
+   "prompt": "Please call me tomorrow.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s2_120"
+  },
+  {
+   "prompt": "How was your weekend?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s2_121"
+  },
+  {
+   "prompt": "Can you hear me clearly?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m2s2_122"
+  },
+  {
+   "prompt": "I have a sore throat",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s2_123"
+  },
+  {
+   "prompt": "Please speak slowly and clearly.",
+   "category": "General",
+   "role": "unique",
+   "id": "m2s2_124"
+  },
+  {
+   "prompt": "Please turn down the music",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s2_125"
+  }
+ ],
+ "speaker_02/session_03": [
+  {
+   "prompt": "Are you free on Thursday?",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m2s3_001"
+  },
+  {
+   "prompt": "I feel dizzy when I stand",
+   "category": "Health",
+   "role": "unique",
+   "id": "m2s3_002"
+  },
+  {
+   "prompt": "Wear comfortable shoes.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_003"
+  },
+  {
+   "prompt": "I have an allergy",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s3_004"
+  },
+  {
+   "prompt": "Where can I buy a ticket?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_005"
+  },
+  {
+   "prompt": "Please put my phone here",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_006"
+  },
+  {
+   "prompt": "We can meet next Monday",
+   "category": "Time",
+   "role": "unique",
+   "id": "m2s3_007"
+  },
+  {
+   "prompt": "Please write down the instructions",
+   "category": "Health",
+   "role": "unique",
+   "id": "m2s3_008"
+  },
+  {
+   "prompt": "Don't forget the frisbee.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_009"
+  },
+  {
+   "prompt": "What did you study in school?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_010"
+  },
+  {
+   "prompt": "I'm sorry I'm late.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_011"
+  },
+  {
+   "prompt": "I will return in ten minutes",
+   "category": "Time",
+   "role": "unique",
+   "id": "m2s3_012"
+  },
+  {
+   "id": "m2s3_rest_01",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "The nurse called back",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s3_013"
+  },
+  {
+   "prompt": "I need my medicine box",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m2s3_014"
+  },
+  {
+   "prompt": "Maybe Spanish or French.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_015"
+  },
+  {
+   "prompt": "The store closes at six",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s3_016"
+  },
+  {
+   "prompt": "The energy here is incredible.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_017"
+  },
+  {
+   "prompt": "I have a runny nose.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_018"
+  },
+  {
+   "prompt": "My camera is better than my phone.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_019"
+  },
+  {
+   "prompt": "We can leave after lunch",
+   "category": "Time",
+   "role": "unique",
+   "id": "m2s3_020"
+  },
+  {
+   "prompt": "Look at the sunset.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_021"
+  },
+  {
+   "prompt": "I listen to a little bit of everything.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_022"
+  },
+  {
+   "prompt": "Five of us went to the movies.",
+   "category": "General",
+   "role": "unique",
+   "id": "m2s3_023"
+  },
+  {
+   "prompt": "I feel sick today.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_024"
+  },
+  {
+   "prompt": "Would you like a drink?",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m2s3_025"
+  },
+  {
+   "prompt": "My friend will call you.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_026"
+  },
+  {
+   "prompt": "I need my phone charger",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_027"
+  },
+  {
+   "prompt": "Please turn off the television",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_028"
+  },
+  {
+   "prompt": "My car is parked outside.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_029"
+  },
+  {
+   "prompt": "I want to go outside",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m2s3_030"
+  },
+  {
+   "prompt": "I'm terrible at drawing.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_031"
+  },
+  {
+   "prompt": "I need a bigger chair",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_032"
+  },
+  {
+   "id": "m2s3_rest_02",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "It is almost eleven",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s3_033"
+  },
+  {
+   "prompt": "There is a problem with the door",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s3_034"
+  },
+  {
+   "prompt": "Please put my bag down",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_035"
+  },
+  {
+   "prompt": "I'm stuck on the same problem.",
+   "category": "General",
+   "role": "unique",
+   "id": "m2s3_036"
+  },
+  {
+   "prompt": "How was your day so far?",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m2s3_037"
+  },
+  {
+   "prompt": "What is your name?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_038"
+  },
+  {
+   "prompt": "I need some water.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_039"
+  },
+  {
+   "prompt": "Can we meet after lunch tomorrow?",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_040"
+  },
+  {
+   "prompt": "Please move the table closer",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_041"
+  },
+  {
+   "prompt": "The little bag is small enough to carry.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_042"
+  },
+  {
+   "prompt": "Good luck with the rest of the judging.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_043"
+  },
+  {
+   "prompt": "I am feeling much stronger",
+   "category": "Health",
+   "role": "unique",
+   "id": "m2s3_044"
+  },
+  {
+   "prompt": "Please wait for fifteen minutes",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s3_045"
+  },
+  {
+   "prompt": "My birthday is in June",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s3_046"
+  },
+  {
+   "id": "m2s3_rest_03",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "The pharmacy is closed",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s3_047"
+  },
+  {
+   "prompt": "I'll bring a good book.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_048"
+  },
+  {
+   "prompt": "Please stay nearby",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s3_049"
+  },
+  {
+   "prompt": "The patient reported nausea.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_050"
+  },
+  {
+   "prompt": "We will visit next month.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_051"
+  },
+  {
+   "prompt": "Did you finish the report?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_052"
+  },
+  {
+   "prompt": "Can you repeat that slowly?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_053"
+  },
+  {
+   "prompt": "The patient needs help.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_054"
+  },
+  {
+   "prompt": "Do you have a minute?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_055"
+  },
+  {
+   "prompt": "I cut my finger",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s3_056"
+  },
+  {
+   "prompt": "It must be very frustrating.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_057"
+  },
+  {
+   "prompt": "I still want to check it.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m2s3_058"
+  },
+  {
+   "prompt": "I grew up in California.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_059"
+  },
+  {
+   "prompt": "I am ready to leave",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_060"
+  },
+  {
+   "prompt": "I would like a little rice",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_061"
+  },
+  {
+   "prompt": "I have a rash on my arm",
+   "category": "Health",
+   "role": "unique",
+   "id": "m2s3_062"
+  },
+  {
+   "prompt": "Can I borrow your pen?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_063"
+  },
+  {
+   "prompt": "Most things turn out fine.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_064"
+  },
+  {
+   "prompt": "Please bring me a spoon",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_065"
+  },
+  {
+   "prompt": "I need a ride to the hospital",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s3_066"
+  },
+  {
+   "prompt": "They have the best tacos in the city.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_067"
+  },
+  {
+   "prompt": "It is half past five",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s3_068"
+  },
+  {
+   "prompt": "Can I come in?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_069"
+  },
+  {
+   "prompt": "We adopted him from a shelter.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_070"
+  },
+  {
+   "prompt": "The telephone is ringing.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_071"
+  },
+  {
+   "prompt": "Gas prices went up again.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_072"
+  },
+  {
+   "id": "m2s3_rest_04",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "Can you bring my bag?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_073"
+  },
+  {
+   "prompt": "My feet hurt after walking",
+   "category": "Health",
+   "role": "unique",
+   "id": "m2s3_074"
+  },
+  {
+   "prompt": "I am ready for breakfast",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_075"
+  },
+  {
+   "prompt": "I haven't seen them in five years.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_076"
+  },
+  {
+   "prompt": "I have a headache.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_077"
+  },
+  {
+   "prompt": "Do you need any help?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_078"
+  },
+  {
+   "prompt": "That was a lot easier than I thought.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_079"
+  },
+  {
+   "prompt": "It was about a robot that learns to paint.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_080"
+  },
+  {
+   "prompt": "Would you like some tea?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_081"
+  },
+  {
+   "prompt": "My throat feels sore.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_082"
+  },
+  {
+   "prompt": "My teachers believed in me.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_083"
+  },
+  {
+   "prompt": "Turn left at the next light.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_084"
+  },
+  {
+   "prompt": "The band played for three hours.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_085"
+  },
+  {
+   "prompt": "Can you see the screen?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_086"
+  },
+  {
+   "prompt": "I have a dry cough",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s3_087"
+  },
+  {
+   "prompt": "Keep the change.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_088"
+  },
+  {
+   "id": "m2s3_rest_05",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "Let's book it before prices go up.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_089"
+  },
+  {
+   "prompt": "We need three chairs",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s3_090"
+  },
+  {
+   "prompt": "Are you feeling better?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_091"
+  },
+  {
+   "prompt": "My head feels heavy",
+   "category": "Health",
+   "role": "unique",
+   "id": "m2s3_092"
+  },
+  {
+   "prompt": "I really like machine learning.",
+   "category": "General",
+   "role": "unique",
+   "id": "m2s3_093"
+  },
+  {
+   "prompt": "Do you have a napkin?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_094"
+  },
+  {
+   "prompt": "My grandma taught me how to bake.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_095"
+  },
+  {
+   "prompt": "Please keep the door open",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_096"
+  },
+  {
+   "prompt": "I will call on Friday",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s3_097"
+  },
+  {
+   "prompt": "I would like a fresh pillow",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_098"
+  },
+  {
+   "prompt": "Did you finish your work?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_099"
+  },
+  {
+   "prompt": "Please close the curtains",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_100"
+  },
+  {
+   "prompt": "The music was so loud.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_101"
+  },
+  {
+   "prompt": "We spent most of the night trying to make it faster.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_102"
+  },
+  {
+   "prompt": "Everyone here seems really friendly.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_103"
+  },
+  {
+   "prompt": "I have a cough.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_104"
+  },
+  {
+   "prompt": "I need to see a doctor.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_105"
+  },
+  {
+   "prompt": "You can get the next one.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m2s3_106"
+  },
+  {
+   "prompt": "How long will it take?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_107"
+  },
+  {
+   "prompt": "I used to play basketball in high school.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_108"
+  },
+  {
+   "prompt": "Please bring the first aid kit",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s3_109"
+  },
+  {
+   "prompt": "Please check the address again",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s3_110"
+  },
+  {
+   "prompt": "I need a glass of water.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_111"
+  },
+  {
+   "prompt": "How much does this cost?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m2s3_112"
+  },
+  {
+   "prompt": "We stayed for four days",
+   "category": "Time",
+   "role": "shared",
+   "id": "m2s3_113"
+  },
+  {
+   "prompt": "I'm calling to check in on you.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m2s3_114"
+  },
+  {
+   "prompt": "Please switch on the fan",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m2s3_115"
+  },
+  {
+   "id": "m2s3_rest_06",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I woke up early this morning.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_116"
+  },
+  {
+   "prompt": "I need a wheelchair",
+   "category": "Health",
+   "role": "shared",
+   "id": "m2s3_117"
+  },
+  {
+   "prompt": "Did you get my message?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_118"
+  },
+  {
+   "prompt": "I'll send it to you.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_119"
+  },
+  {
+   "prompt": "Honestly, I have no idea.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_120"
+  },
+  {
+   "prompt": "The view from the top was incredible.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_121"
+  },
+  {
+   "prompt": "Please sit on the bed.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m2s3_122"
+  },
+  {
+   "prompt": "Another team made a music app.",
+   "category": "General",
+   "role": "shared",
+   "id": "m2s3_123"
+  },
+  {
+   "prompt": "She's the strongest person I know.",
+   "category": "General",
+   "role": "unique",
+   "id": "m2s3_124"
+  },
+  {
+   "prompt": "Is the food ready?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m2s3_125"
+  }
+ ],
+ "speaker_03/session_01": [
+  {
+   "prompt": "The visit is on Tuesday.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s1_001"
+  },
+  {
+   "prompt": "I'm calling from the hackathon.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s1_002"
+  },
+  {
+   "prompt": "Let's celebrate this weekend.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s1_003"
+  },
+  {
+   "prompt": "The doctor is on the way",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s1_004"
+  },
+  {
+   "prompt": "I will be back next week.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s1_005"
+  },
+  {
+   "prompt": "Have a safe trip home.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s1_006"
+  },
+  {
+   "prompt": "Please call my family",
+   "category": "Health",
+   "role": "unique",
+   "id": "m3s1_007"
+  },
+  {
+   "prompt": "The plant is still alive.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s1_008"
+  },
+  {
+   "prompt": "Are you free this evening?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s1_009"
+  },
+  {
+   "prompt": "Who is coming with us?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s1_010"
+  },
+  {
+   "id": "m3s1_rest_01",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I need to see a dentist",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s1_011"
+  },
+  {
+   "prompt": "I usually wake up at seven.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s1_012"
+  },
+  {
+   "prompt": "I bought it last month.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s1_013"
+  },
+  {
+   "prompt": "It was on sale.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s1_014"
+  },
+  {
+   "prompt": "There is smoke in the hallway",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s1_015"
+  },
+  {
+   "prompt": "I need a ride back",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s1_016"
+  },
+  {
+   "prompt": "I studied for six hours yesterday.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s1_017"
+  },
+  {
+   "prompt": "We packed three hundred boxes last week.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s1_018"
+  },
+  {
+   "prompt": "I'll drive if you want.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s1_019"
+  },
+  {
+   "prompt": "I would like a smaller portion",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s1_020"
+  },
+  {
+   "prompt": "My room is on the second floor",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s1_021"
+  },
+  {
+   "prompt": "I had pizza for dinner again.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s1_022"
+  },
+  {
+   "prompt": "I'm the first in my family to go to college.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s1_023"
+  },
+  {
+   "prompt": "The trip takes two days",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s1_024"
+  },
+  {
+   "prompt": "We meet on Friday.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s1_025"
+  },
+  {
+   "id": "m3s1_rest_02",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "Can you show me the way?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s1_026"
+  },
+  {
+   "prompt": "How can I reach you?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s1_027"
+  },
+  {
+   "prompt": "I learned something new today.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s1_028"
+  },
+  {
+   "prompt": "What did you eat today?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s1_029"
+  },
+  {
+   "prompt": "Please pack my lunch",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m3s1_030"
+  },
+  {
+   "prompt": "The bus leaves at noon",
+   "category": "Time",
+   "role": "unique",
+   "id": "m3s1_031"
+  },
+  {
+   "prompt": "It sounded very robotic.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m3s1_032"
+  },
+  {
+   "prompt": "That sounds good to me.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m3s1_033"
+  },
+  {
+   "prompt": "Where is my phone?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s1_034"
+  },
+  {
+   "prompt": "I think it's going pretty well.",
+   "category": "General",
+   "role": "unique",
+   "id": "m3s1_035"
+  },
+  {
+   "prompt": "When will you come back?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m3s1_036"
+  },
+  {
+   "prompt": "I cleaned my whole apartment.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s1_037"
+  },
+  {
+   "prompt": "I feel weak this morning",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s1_038"
+  },
+  {
+   "prompt": "I need to sit down",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s1_039"
+  },
+  {
+   "prompt": "I am hungry again",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s1_040"
+  },
+  {
+   "prompt": "The deaf student uses captions.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s1_041"
+  },
+  {
+   "prompt": "The exam is next week",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s1_042"
+  },
+  {
+   "prompt": "We finished the work yesterday.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s1_043"
+  },
+  {
+   "prompt": "I want to call home",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s1_044"
+  },
+  {
+   "prompt": "I got a really good deal.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s1_045"
+  },
+  {
+   "prompt": "I need to check my messages",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s1_046"
+  },
+  {
+   "prompt": "Sorry, the connection is a bit bad.",
+   "category": "General",
+   "role": "unique",
+   "id": "m3s1_047"
+  },
+  {
+   "prompt": "Where are you right now?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s1_048"
+  },
+  {
+   "prompt": "Bring a pen and some paper.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s1_049"
+  },
+  {
+   "prompt": "Please contact the nurse",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s1_050"
+  },
+  {
+   "id": "m3s1_rest_03",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  }
+ ],
+ "speaker_03/session_02": [
+  {
+   "prompt": "Please put my bag down",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s2_001"
+  },
+  {
+   "prompt": "Where do you live?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_002"
+  },
+  {
+   "prompt": "Could you say that one more time?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_003"
+  },
+  {
+   "prompt": "I need to rest for a while",
+   "category": "Health",
+   "role": "unique",
+   "id": "m3s2_004"
+  },
+  {
+   "prompt": "I've never thought about it that way.",
+   "category": "General",
+   "role": "unique",
+   "id": "m3s2_005"
+  },
+  {
+   "prompt": "I'll get us a table.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_006"
+  },
+  {
+   "prompt": "I feel cold even indoors",
+   "category": "Health",
+   "role": "unique",
+   "id": "m3s2_007"
+  },
+  {
+   "prompt": "Okay, I'm back.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_008"
+  },
+  {
+   "prompt": "I am ready to leave",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s2_009"
+  },
+  {
+   "prompt": "Do you have a minute?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_010"
+  },
+  {
+   "prompt": "She gave me really good advice.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_011"
+  },
+  {
+   "id": "m3s2_rest_01",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "My camera is better than my phone.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s2_012"
+  },
+  {
+   "prompt": "I should have worn more sunscreen.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s2_013"
+  },
+  {
+   "prompt": "I will call on Friday",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s2_014"
+  },
+  {
+   "prompt": "That sounds really busy.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_015"
+  },
+  {
+   "prompt": "Did you sleep well?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m3s2_016"
+  },
+  {
+   "prompt": "My car is parked outside.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_017"
+  },
+  {
+   "prompt": "My father is at home.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_018"
+  },
+  {
+   "prompt": "We should thank them.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_019"
+  },
+  {
+   "prompt": "I'll send it to you.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_020"
+  },
+  {
+   "prompt": "I need a quiet place",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_021"
+  },
+  {
+   "prompt": "I'm a little tired but happy.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_022"
+  },
+  {
+   "prompt": "I need to fix my bike this weekend.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s2_023"
+  },
+  {
+   "prompt": "I need a pair of socks",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s2_024"
+  },
+  {
+   "prompt": "Please sit on the bed.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_025"
+  },
+  {
+   "prompt": "Where should we meet?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m3s2_026"
+  },
+  {
+   "prompt": "Good luck with the rest of the judging.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s2_027"
+  },
+  {
+   "prompt": "Can I borrow your pen?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_028"
+  },
+  {
+   "prompt": "Please move the table closer",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s2_029"
+  },
+  {
+   "prompt": "Please turn down the music",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s2_030"
+  },
+  {
+   "id": "m3s2_rest_02",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "Please bring my glasses",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_031"
+  },
+  {
+   "prompt": "I'm starving, what's for lunch?",
+   "category": "General",
+   "role": "unique",
+   "id": "m3s2_032"
+  },
+  {
+   "prompt": "I miss my mom's cooking.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_033"
+  },
+  {
+   "prompt": "Wear comfortable shoes.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_034"
+  },
+  {
+   "prompt": "My throat feels sore.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_035"
+  },
+  {
+   "prompt": "I always order the salmon.",
+   "category": "General",
+   "role": "unique",
+   "id": "m3s2_036"
+  },
+  {
+   "prompt": "I think it opens at eight.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_037"
+  },
+  {
+   "prompt": "Can I come in?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_038"
+  },
+  {
+   "prompt": "I need help right away",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_039"
+  },
+  {
+   "prompt": "That's a lot cheaper than I expected.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s2_040"
+  },
+  {
+   "prompt": "Let's go to the park.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m3s2_041"
+  },
+  {
+   "prompt": "I have a dry cough",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_042"
+  },
+  {
+   "prompt": "My birthday is in June",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s2_043"
+  },
+  {
+   "prompt": "It is half past five",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s2_044"
+  },
+  {
+   "prompt": "The nurse called back",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_045"
+  },
+  {
+   "prompt": "I owe you one.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_046"
+  },
+  {
+   "prompt": "The parking lot was full.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m3s2_047"
+  },
+  {
+   "id": "m3s2_rest_03",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "The appointment is this afternoon.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_048"
+  },
+  {
+   "prompt": "I want to wash my hands",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s2_049"
+  },
+  {
+   "prompt": "It rained all morning here.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_050"
+  },
+  {
+   "prompt": "I grew up in California.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_051"
+  },
+  {
+   "prompt": "Can you repeat that slowly?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_052"
+  },
+  {
+   "prompt": "There is a problem with the door",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_053"
+  },
+  {
+   "prompt": "I have a cat named Pepper.",
+   "category": "General",
+   "role": "unique",
+   "id": "m3s2_054"
+  },
+  {
+   "prompt": "Make sure you drink some water.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s2_055"
+  },
+  {
+   "prompt": "The music was so loud.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_056"
+  },
+  {
+   "prompt": "Did you get my message?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_057"
+  },
+  {
+   "prompt": "I woke up early this morning.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s2_058"
+  },
+  {
+   "prompt": "I need a glass of juice",
+   "category": "Health",
+   "role": "unique",
+   "id": "m3s2_059"
+  },
+  {
+   "prompt": "I feel sick today.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_060"
+  },
+  {
+   "prompt": "Where is the bathroom?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_061"
+  },
+  {
+   "prompt": "I broke my arm the first year.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_062"
+  },
+  {
+   "prompt": "There's a charge I don't recognize.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_063"
+  },
+  {
+   "prompt": "Please help me with this bag",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s2_064"
+  },
+  {
+   "prompt": "Honestly, I have no idea.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_065"
+  },
+  {
+   "prompt": "Another team made a music app.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s2_066"
+  },
+  {
+   "prompt": "Have you seen my glasses?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m3s2_067"
+  },
+  {
+   "prompt": "My phone battery is dead.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_068"
+  },
+  {
+   "prompt": "The store closes at six",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s2_069"
+  },
+  {
+   "id": "m3s2_rest_04",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "Please call me tomorrow.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_070"
+  },
+  {
+   "prompt": "I have a headache.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_071"
+  },
+  {
+   "prompt": "The waiting room is full",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_072"
+  },
+  {
+   "prompt": "Don't forget the frisbee.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_073"
+  },
+  {
+   "prompt": "Don't forget to feed the fish before you leave.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s2_074"
+  },
+  {
+   "prompt": "Are you feeling better?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_075"
+  },
+  {
+   "prompt": "What day is it today?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_076"
+  },
+  {
+   "prompt": "We will visit next month.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_077"
+  },
+  {
+   "prompt": "The exit is on the left",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_078"
+  },
+  {
+   "prompt": "I would like a little rice",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s2_079"
+  },
+  {
+   "prompt": "That show is really funny.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_080"
+  },
+  {
+   "prompt": "Are you coming tomorrow?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m3s2_081"
+  },
+  {
+   "prompt": "The signal is weak.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m3s2_082"
+  },
+  {
+   "prompt": "Wow, you cut your hair.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m3s2_083"
+  },
+  {
+   "prompt": "Do you have any snacks?",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m3s2_084"
+  },
+  {
+   "prompt": "What is your name?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_085"
+  },
+  {
+   "prompt": "No problem at all.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_086"
+  },
+  {
+   "prompt": "What time is the meeting?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_087"
+  },
+  {
+   "prompt": "That's a really good question.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_088"
+  },
+  {
+   "prompt": "Did you finish your work?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_089"
+  },
+  {
+   "prompt": "I have an allergy",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_090"
+  },
+  {
+   "prompt": "My friend will call you.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_091"
+  },
+  {
+   "prompt": "The girl is waiting outside.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_092"
+  },
+  {
+   "prompt": "Please keep the door open",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s2_093"
+  },
+  {
+   "id": "m3s2_rest_05",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "We went to the market.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_094"
+  },
+  {
+   "prompt": "I am ready for breakfast",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s2_095"
+  },
+  {
+   "prompt": "Which way should I turn?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_096"
+  },
+  {
+   "prompt": "We're a little behind schedule.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_097"
+  },
+  {
+   "prompt": "Do you understand me?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_098"
+  },
+  {
+   "prompt": "I would like a cup of coffee",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s2_099"
+  },
+  {
+   "prompt": "No onions for me please.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_100"
+  },
+  {
+   "prompt": "My grandma taught me how to bake.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s2_101"
+  },
+  {
+   "prompt": "I need a ride to the hospital",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_102"
+  },
+  {
+   "prompt": "Do you play any instruments?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_103"
+  },
+  {
+   "prompt": "I would like some fruit",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m3s2_104"
+  },
+  {
+   "prompt": "She stayed after class to help me.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_105"
+  },
+  {
+   "prompt": "My hand feels numb",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_106"
+  },
+  {
+   "prompt": "Please switch on the fan",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s2_107"
+  },
+  {
+   "prompt": "Please bring me some bread",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m3s2_108"
+  },
+  {
+   "prompt": "Our dog is named Max.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_109"
+  },
+  {
+   "prompt": "What time is the next bus?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_110"
+  },
+  {
+   "prompt": "I have trouble sleeping",
+   "category": "Health",
+   "role": "unique",
+   "id": "m3s2_111"
+  },
+  {
+   "prompt": "The blind man needs directions.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_112"
+  },
+  {
+   "prompt": "Let's play again next week.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_113"
+  },
+  {
+   "prompt": "My hands feel cold.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s2_114"
+  },
+  {
+   "prompt": "Please tell the doctor I am here",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_115"
+  },
+  {
+   "prompt": "Don't give up so fast.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_116"
+  },
+  {
+   "id": "m3s2_rest_06",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "Can you bring my bag?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_117"
+  },
+  {
+   "prompt": "I added the new numbers.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_118"
+  },
+  {
+   "prompt": "Is anyone sitting here?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m3s2_119"
+  },
+  {
+   "prompt": "My appointment is tomorrow",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_120"
+  },
+  {
+   "prompt": "Is the food ready?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_121"
+  },
+  {
+   "prompt": "Is there a lift nearby?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s2_122"
+  },
+  {
+   "prompt": "I have a sore throat",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s2_123"
+  },
+  {
+   "prompt": "Do you have a napkin?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s2_124"
+  },
+  {
+   "prompt": "There are twelve people here",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s2_125"
+  }
+ ],
+ "speaker_03/session_03": [
+  {
+   "prompt": "Oh, that makes sense now.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m3s3_001"
+  },
+  {
+   "prompt": "What do you do for work?",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_002"
+  },
+  {
+   "prompt": "Mistakes help you learn.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_003"
+  },
+  {
+   "prompt": "The band played for three hours.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_004"
+  },
+  {
+   "prompt": "The pharmacy is closed",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s3_005"
+  },
+  {
+   "prompt": "We spent most of the night trying to make it faster.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_006"
+  },
+  {
+   "prompt": "I'm trying to drink more water.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_007"
+  },
+  {
+   "prompt": "It was great talking to you.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_008"
+  },
+  {
+   "prompt": "Can we talk later?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m3s3_009"
+  },
+  {
+   "prompt": "My knee hurts when I walk",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s3_010"
+  },
+  {
+   "prompt": "We stayed for four days",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s3_011"
+  },
+  {
+   "prompt": "My teachers believed in me.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_012"
+  },
+  {
+   "id": "m3s3_rest_01",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I prefer cold water",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_013"
+  },
+  {
+   "prompt": "Bye for now.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_014"
+  },
+  {
+   "prompt": "I need five more minutes",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s3_015"
+  },
+  {
+   "prompt": "I cannot find my prescription",
+   "category": "Health",
+   "role": "unique",
+   "id": "m3s3_016"
+  },
+  {
+   "prompt": "I'll just have water, thanks.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_017"
+  },
+  {
+   "prompt": "He says hello.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_018"
+  },
+  {
+   "prompt": "How long will it take?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s3_019"
+  },
+  {
+   "prompt": "Can you see the screen?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s3_020"
+  },
+  {
+   "prompt": "I met a lot of interesting people.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_021"
+  },
+  {
+   "prompt": "Please close the curtains",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_022"
+  },
+  {
+   "prompt": "Please open the window",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_023"
+  },
+  {
+   "prompt": "Gas prices went up again.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_024"
+  },
+  {
+   "prompt": "Please turn off the television",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_025"
+  },
+  {
+   "prompt": "He is waiting for the bus.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_026"
+  },
+  {
+   "id": "m3s3_rest_02",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "He grows tomatoes and peppers.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_027"
+  },
+  {
+   "prompt": "We need three chairs",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s3_028"
+  },
+  {
+   "prompt": "Most things turn out fine.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_029"
+  },
+  {
+   "prompt": "My family lives nearby.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_030"
+  },
+  {
+   "prompt": "My leg feels much better",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s3_031"
+  },
+  {
+   "prompt": "I'll bring a good book.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_032"
+  },
+  {
+   "prompt": "Take care and have a good night.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_033"
+  },
+  {
+   "prompt": "I need to see a doctor.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_034"
+  },
+  {
+   "prompt": "We finally made it.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_035"
+  },
+  {
+   "prompt": "The first bus leaves at dawn",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s3_036"
+  },
+  {
+   "prompt": "The call is on Thursday.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_037"
+  },
+  {
+   "prompt": "Someone needs help outside",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s3_038"
+  },
+  {
+   "prompt": "Please pass the salt",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_039"
+  },
+  {
+   "prompt": "The baby finally fell asleep.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_040"
+  },
+  {
+   "prompt": "Someone found it and mailed it back.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_041"
+  },
+  {
+   "prompt": "Please bring the remote control",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m3s3_042"
+  },
+  {
+   "prompt": "Let's book it before prices go up.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_043"
+  },
+  {
+   "prompt": "I'd go with the first option.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_044"
+  },
+  {
+   "prompt": "It itched the whole time.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_045"
+  },
+  {
+   "prompt": "Let us finish this work.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_046"
+  },
+  {
+   "id": "m3s3_rest_03",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "My roommate plays the drums.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_047"
+  },
+  {
+   "prompt": "What happened this morning?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s3_048"
+  },
+  {
+   "prompt": "Where are the others?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s3_049"
+  },
+  {
+   "prompt": "I'm really proud of my team.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_050"
+  },
+  {
+   "prompt": "I need my phone charger",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_051"
+  },
+  {
+   "prompt": "There are six steps outside",
+   "category": "Time",
+   "role": "unique",
+   "id": "m3s3_052"
+  },
+  {
+   "prompt": "I want to listen to music",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_053"
+  },
+  {
+   "prompt": "I have a fever today.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_054"
+  },
+  {
+   "prompt": "I feel tired after work.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m3s3_055"
+  },
+  {
+   "prompt": "My ears are ringing",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s3_056"
+  },
+  {
+   "prompt": "I learned a lot from my mentor.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_057"
+  },
+  {
+   "prompt": "I haven't seen them in five years.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_058"
+  },
+  {
+   "prompt": "Please bring my blue jacket",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m3s3_059"
+  },
+  {
+   "prompt": "See you this evening.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m3s3_060"
+  },
+  {
+   "prompt": "My sister thinks I cheated.",
+   "category": "General",
+   "role": "unique",
+   "id": "m3s3_061"
+  },
+  {
+   "prompt": "I cut my finger",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s3_062"
+  },
+  {
+   "prompt": "Are you working today?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_063"
+  },
+  {
+   "prompt": "I think that color looks good on you.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_064"
+  },
+  {
+   "prompt": "I believe in hard work.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_065"
+  },
+  {
+   "prompt": "The energy here is incredible.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_066"
+  },
+  {
+   "prompt": "Do you need any help?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s3_067"
+  },
+  {
+   "prompt": "I will arrive before midnight",
+   "category": "Time",
+   "role": "unique",
+   "id": "m3s3_068"
+  },
+  {
+   "prompt": "Please put my phone here",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_069"
+  },
+  {
+   "prompt": "Will it rain today?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s3_070"
+  },
+  {
+   "prompt": "She makes the best apple pie.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_071"
+  },
+  {
+   "id": "m3s3_rest_04",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "The pain started last night",
+   "category": "Health",
+   "role": "unique",
+   "id": "m3s3_072"
+  },
+  {
+   "prompt": "Please help me find my shoes",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_073"
+  },
+  {
+   "prompt": "Turn left at the next light.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_074"
+  },
+  {
+   "prompt": "Can we meet after lunch tomorrow?",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_075"
+  },
+  {
+   "prompt": "My ankle is swollen",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s3_076"
+  },
+  {
+   "prompt": "The team worked really hard.",
+   "category": "General",
+   "role": "unique",
+   "id": "m3s3_077"
+  },
+  {
+   "prompt": "My shoulder is stiff",
+   "category": "Health",
+   "role": "unique",
+   "id": "m3s3_078"
+  },
+  {
+   "prompt": "I forgot my money.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m3s3_079"
+  },
+  {
+   "prompt": "Our train is twenty minutes late",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s3_080"
+  },
+  {
+   "prompt": "Our house is near the school.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_081"
+  },
+  {
+   "prompt": "I need to use the lift",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m3s3_082"
+  },
+  {
+   "prompt": "We are ready to begin.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_083"
+  },
+  {
+   "prompt": "Can you speak more slowly?",
+   "category": "Questions",
+   "role": "unique",
+   "id": "m3s3_084"
+  },
+  {
+   "prompt": "Please stay nearby",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s3_085"
+  },
+  {
+   "prompt": "Where can I buy a ticket?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s3_086"
+  },
+  {
+   "prompt": "Everyone says that about their photo.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_087"
+  },
+  {
+   "prompt": "I'll pay this time.",
+   "category": "Daily",
+   "role": "unique",
+   "id": "m3s3_088"
+  },
+  {
+   "prompt": "I need a bigger chair",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_089"
+  },
+  {
+   "prompt": "Please check the address again",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s3_090"
+  },
+  {
+   "prompt": "It's the big building on the right.",
+   "category": "General",
+   "role": "unique",
+   "id": "m3s3_091"
+  },
+  {
+   "prompt": "It is almost eleven",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s3_092"
+  },
+  {
+   "prompt": "I took the wrong exit.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_093"
+  },
+  {
+   "prompt": "We have one hour left",
+   "category": "Time",
+   "role": "unique",
+   "id": "m3s3_094"
+  },
+  {
+   "prompt": "I wonder if they've changed much.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_095"
+  },
+  {
+   "prompt": "I never thought of it like that.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_096"
+  },
+  {
+   "id": "m3s3_rest_05",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I wore earplugs but it didn't help.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_097"
+  },
+  {
+   "prompt": "We could go out for dinner.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_098"
+  },
+  {
+   "prompt": "We adopted him from a shelter.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_099"
+  },
+  {
+   "prompt": "I prefer a seat near the window",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_100"
+  },
+  {
+   "prompt": "I need a glass of water.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_101"
+  },
+  {
+   "prompt": "I would like a fresh pillow",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_102"
+  },
+  {
+   "prompt": "Would you like some tea?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s3_103"
+  },
+  {
+   "prompt": "Are you ready to go?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s3_104"
+  },
+  {
+   "prompt": "The view from the top was incredible.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_105"
+  },
+  {
+   "prompt": "I need a wheelchair",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s3_106"
+  },
+  {
+   "prompt": "Please send someone upstairs",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s3_107"
+  },
+  {
+   "prompt": "I'm five minutes away.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_108"
+  },
+  {
+   "prompt": "I need a little more time",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_109"
+  },
+  {
+   "prompt": "Is this seat taken?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s3_110"
+  },
+  {
+   "prompt": "I think it's going to be sunny.",
+   "category": "General",
+   "role": "unique",
+   "id": "m3s3_111"
+  },
+  {
+   "prompt": "Can you wait outside?",
+   "category": "Questions",
+   "role": "shared",
+   "id": "m3s3_112"
+  },
+  {
+   "prompt": "I have two tickets",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s3_113"
+  },
+  {
+   "prompt": "It was about a robot that learns to paint.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_114"
+  },
+  {
+   "prompt": "Please do not speak so fast.",
+   "category": "General",
+   "role": "shared",
+   "id": "m3s3_115"
+  },
+  {
+   "prompt": "Please bring me a spoon",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_116"
+  },
+  {
+   "id": "m3s3_rest_06",
+   "category": "Rest",
+   "prompt": "",
+   "role": "rest",
+   "cue": "Relax your face for three seconds"
+  },
+  {
+   "prompt": "I want to read the newspaper",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m3s3_117"
+  },
+  {
+   "prompt": "Thank you for your help.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_118"
+  },
+  {
+   "prompt": "Please wait for fifteen minutes",
+   "category": "Time",
+   "role": "shared",
+   "id": "m3s3_119"
+  },
+  {
+   "prompt": "Please bring the first aid kit",
+   "category": "Health",
+   "role": "shared",
+   "id": "m3s3_120"
+  },
+  {
+   "prompt": "I need a clean towel",
+   "category": "Needs",
+   "role": "shared",
+   "id": "m3s3_121"
+  },
+  {
+   "prompt": "Let me check my calendar first.",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_122"
+  },
+  {
+   "prompt": "Where should we go for vacation?",
+   "category": "Evaluation",
+   "role": "evaluation",
+   "id": "m3s3_123"
+  },
+  {
+   "prompt": "Please bring me some tea",
+   "category": "Needs",
+   "role": "unique",
+   "id": "m3s3_124"
+  },
+  {
+   "prompt": "I'll call you tomorrow.",
+   "category": "Daily",
+   "role": "shared",
+   "id": "m3s3_125"
+  }
+ ]
+}

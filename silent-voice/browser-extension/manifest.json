@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Silent Voice Captions",
+  "version": "1.0.0",
+  "description": "Show captions from your local Silent Voice reader during a browser call.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_title": "Toggle Silent Voice captions on Meet or WhatsApp Web"}
+}

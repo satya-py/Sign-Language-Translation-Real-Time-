@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silent Voice · Live conversation</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5fb;color:#122340;font:17px/1.6 system-ui;margin:4vw auto;width:min(92%,1200px)}
+header,main,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+main{align-items:stretch}section,aside,details{padding:24px;background:white;border-radius:18px}
+section{width:54%;display:flex;flex-direction:column}aside{background:#10223b;color:#72e6ce;width:46%}
+video{width:100%;aspect-ratio:4/3;transform:scaleX(-1);background:#091524;border-radius:10px;object-fit:cover}
+button{background:#284dc9;color:white;border:0;padding:12px 18px;font:inherit;border-radius:10px;cursor:pointer}
+strong{display:block;font-size:clamp(22px,3vw,42px);padding:20px;background:#edf2ff;border-radius:12px}
+#history{height:240px;overflow:auto;flex:1 1 200px;color:#455e7e;margin:12px 0}
+details{margin:20px 0}summary{cursor:pointer;font-weight:600}small{color:#526887}
+@media(max-width:730px){main{flex-direction:column-reverse}aside,section{width:100%}h1{font-size:24px}}
+</style>
+<header><h1>Silent Voice</h1><small>Camera only · 20 phrases</small></header>
+<main><section><footer><b>Conversation</b><button id="clear">Clear</button></footer>
+<div id="history"></div><strong id="latest" aria-live="polite">Your words appear here</strong></section>
+<aside><video muted autoplay playsinline></video><footer><span id="status">Camera off</span>
+<button id="toggle">Start camera</button></footer></aside></main>
+<details open><summary>Supported phrases</summary>PHRASE_LIST</details>
+<small>Start sends camera frames to this server for recognition. No microphone. Use one face, mouth a listed phrase and pause for a second. Captions may be wrong. For demonstration only.</small>
+<script>
+const $=s=>document.querySelector(s), video=$('video'), statusEl=$('#status'), toggle=$('#toggle')
+const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d')
+canvas.width=480
+canvas.height=360
+let current=null
+function send(s,body){
+ return fetch('./frames',{method:'POST',headers:{'X-Camera':s.id},body})
+}
+function stop(reason){
+ const s=current
+ current=null
+ if(s){
+  clearInterval(s.timer)
+  video.srcObject?.getTracks().forEach(t=>t.stop())
+  video.srcObject=null
+  send(s,new Blob()).catch(()=>{})
+ }
+ toggle.textContent='Start camera'
+ statusEl.textContent=reason
+}
+async function frame(s){
+ if(s!==current||video.readyState<2||s.encoding)return
+ s.encoding=true
+ ctx.drawImage(video,0,0,480,360)
+ const jpg=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.82))
+ s.encoding=false
+ if(current!==s)return
+ if(!jpg||s.frames.length>=60)return stop('Connection slow. Restart camera.')
+ const header=new DataView(new ArrayBuffer(4))
+ header.setUint32(0,jpg.size)
+ s.frames.push(new Blob([header,jpg]))
+ if(s.busy||s.frames.length<6)return
+ s.busy=true
+ try{
+  const response=await send(s,new Blob(s.frames.splice(0,12)))
+  const data=await response.json()
+  if(s!==current)return
+  if(data.error)return stop(data.error)
+  statusEl.textContent=data.status
+  for(const text of data.labels){
+   const box=$('#history'), line=document.createElement('div')
+   if(s.last){line.textContent=s.last;box.append(line);box.scrollTop=box.scrollHeight}
+   $('#latest').textContent=s.last=text
+  }
+ }catch{if(current===s)stop('Connection lost. Restart camera.')}
+ finally{s.busy=false}
+}
+toggle.onclick=async()=>{
+ if(current)return stop('Camera off')
+ toggle.disabled=true
+ try{
+  video.srcObject=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,frameRate:25},audio:false})
+  const s=current={frames:[],id:crypto.randomUUID()}
+  statusEl.textContent='Connecting'
+  toggle.textContent='Stop camera'
+  s.timer=setInterval(()=>frame(s),40)
+ }catch{stop('Allow camera access and retry.')}
+ finally{toggle.disabled=false}
+}
+$('#clear').onclick=()=>{if(current)current.last='';$('#history').replaceChildren();$('#latest').textContent='Your words appear here'}
+window.onpagehide=()=>stop('Camera off')
+</script></html>

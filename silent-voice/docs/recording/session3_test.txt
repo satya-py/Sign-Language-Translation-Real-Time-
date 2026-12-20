@@ -1,0 +1,100 @@
+s3_001	Please remember what I said. The computer stays idle during the call.
+s3_002	Don't forget the frisbee.
+s3_003	Please remember what I said. Give me a minute.
+s3_004	Please remember what I said. I will be back next week.
+s3_005	Please remember what I said. The room is big and the window is large.
+s3_006	Thanks, you saved me hours.
+s3_007	Please remember what I said. My phone battery is dead.
+s3_008	Yesterday I heard this: I woke up early this morning.
+s3_009	Hello, thanks for picking up.
+s3_010	Good night!
+s3_011	I had pizza for dinner again.
+s3_012	That's a really good question.
+s3_013	Let's celebrate this weekend.
+s3_014	I have a runny nose.
+s3_015	You can get the next one.
+s3_016	My friends tease me about it.
+s3_017	The energy here is incredible.
+s3_018	Yesterday I heard this: She comes here every Wednesday.
+s3_019	I think the bat flew into the barn.
+s3_020	Yesterday I heard this: The woman is waiting outside.
+s3_021	Please remember what I said. My hands feel cold.
+s3_022	Pass me the butter please.
+s3_023	The food here has been pretty good.
+s3_024	Yesterday I heard this: I have a cough.
+s3_025	Please remember what I said. I feel tired after work.
+s3_026	It's really nice to talk to you.
+s3_027	Yesterday I heard this: My mother called me today.
+s3_028	I'm really proud of my team.
+s3_029	Please remember what I said. Would you like a drink?
+s3_030	Please speak slowly and clearly.
+s3_031	I need a nap.
+s3_032	I'm glad you could call today.
+s3_033	It was great talking to you.
+s3_034	I forgot my money.
+s3_035	Please remember what I said. Hello, how are you today?
+s3_036	Enjoy the rest of your evening.
+s3_037	Do you have a napkin?
+s3_038	Have a safe trip home.
+s3_039	We stopped for hot chocolate after.
+s3_040	Yesterday I heard this: We are ready to begin.
+s3_041	My grandfather lost his voice after surgery.
+s3_042	Yesterday I heard this: The deaf student uses captions.
+s3_043	The patient needs help.
+s3_044	Please remember what I said. The doctor discussed diabetes with my family.
+s3_045	Yesterday I heard this: Please speak slowly and clearly.
+s3_046	Please remember what I said. The tea is too hot.
+s3_047	How long have you been a judge here?
+s3_048	We finished the work yesterday.
+s3_049	I will call tomorrow.
+s3_050	The appointment is this afternoon.
+s3_051	Please remember what I said. My grandmother is feeling better.
+s3_052	I grew up in California.
+s3_053	The band played for three hours.
+s3_054	Don't forget your passport.
+s3_055	How was your weekend?
+s3_056	I fell asleep on the plane.
+s3_057	Can you believe how fast this year went?
+s3_058	I grew up in a small town.
+s3_059	Please remember what I said. The signal looks strong.
+s3_060	My uncle always tells the same jokes.
+s3_061	Please remember what I said. Please call me tomorrow.
+s3_062	Please remember what I said. I feel alright today.
+s3_063	Yesterday I heard this: Please sit on the bed.
+s3_064	I found twenty dollars in my pocket.
+s3_065	The child has a stomach ache.
+s3_066	Yesterday I heard this: Where is the bathroom?
+s3_067	Yesterday I heard this: We finished the work yesterday.
+s3_068	The man is speaking to the doctor.
+s3_069	We climbed all the way to the top.
+s3_070	Mistakes help you learn.
+s3_071	Please remember what I said. The old building is closed.
+s3_072	We went to the market.
+s3_073	I studied for six hours yesterday.
+s3_074	Please remember what I said. My father is at home.
+s3_075	The deaf student uses captions.
+s3_076	The call is on Thursday.
+s3_077	He grows tomatoes and peppers.
+s3_078	Keep going straight for a mile.
+s3_079	I took Spanish in high school.
+s3_080	Where should we go for vacation?
+s3_081	I'll bring my notes.
+s3_082	Please remember what I said. Young!
+s3_083	Yesterday I heard this: Can you come here?
+s3_084	I'll call you back in a bit.
+s3_085	What did you study in school?
+s3_086	I'm thinking about getting a cat.
+s3_087	I'm terrible at drawing.
+s3_088	Yesterday I heard this: They will arrive tomorrow.
+s3_089	Please remember what I said. I need some water.
+s3_090	Have a great rest of your day.
+s3_091	Please remember what I said. Are you working today?
+s3_092	Sorry, the connection is a bit bad.
+s3_093	Please remember what I said. The little bag is small enough to carry.
+s3_094	Do you play any instruments?
+s3_095	Please remember what I said. I have a cough.
+s3_096	It's just a regular checkup.
+s3_097	Please remember what I said. Please speak slowly and clearly.
+s3_098	I'll make breakfast tomorrow.
+s3_099	Yesterday I heard this: The doctor discussed diabetes with my family.
+s3_100	Yesterday I heard this: The child has a stomach ache.
